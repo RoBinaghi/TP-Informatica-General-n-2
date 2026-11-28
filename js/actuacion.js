@@ -39,7 +39,15 @@ const postersData = [
   }
 ];
 
+// 5. Cerrar el panel de detalle y frenar el video
+const btnCerrarDetalle = document.getElementById('btnCerrarDetalle');
 
+if (btnCerrarDetalle) {
+  btnCerrarDetalle.addEventListener('click', () => {
+    panel.classList.add('d-none');
+    document.getElementById('detalleVideo').src = ''; // Detiene el video de YouTube al cerrar
+  });
+}
 // 3. Mover carrusel con las flechas izquierda y derecha
 btnNext.addEventListener('click', () => {
    carrusel.scrollLeft += 200; // Avanza 200px a la derecha 

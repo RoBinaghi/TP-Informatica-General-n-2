@@ -67,7 +67,7 @@
     
   </header>
 
-  <main class="container px-3 px-md-4">
+  <main class="container px-3 px-md-4">  
 <!-- Contenedor Hero -->
 <div class="portada-hero portada-actuacion position-relative rounded overflow-hidden my-4 bg-dark text-white">
   
@@ -86,7 +86,9 @@
 
   </div>
 </div>
-<section class="seccion-naranja py-5 my-5">
+  <section>
+  <h2 class="text-center">Bowie en el mundo Audiovisual</h2>
+<article class="seccion-naranja py-5 my-5">
   <div class="container px-3 px-md-4">
     <h2 class="mb-3">Papeles protagónicos en el Cine</h2>
     <p class="mb-4">Películas en las que David Bowie asumió el rol central de la historia, consolidando su presencia en la pantalla grande a través de personajes magnéticos y enigmáticos dentro del cine de culto, el drama histórico y la fantasía.</p>
@@ -137,33 +139,33 @@
     </div>
 
     <!-- #panelDetalle queda exactamente igual acá abajo -->
-    <div id="panelDetalle" class="card text-bg-dark border-secondary mt-4 p-4 p-md-5 d-none">
-      <div class="row g-4 align-items-start">
-    
-
-    <div class="col-12 col-md-4 text-center">
-      <img id="detalleImg" src="" alt="" class="img-fluid rounded shadow w-100">
-    </div>
-
-
-    <div class="col-12 col-md-8 d-flex flex-column">
-      <h3 id="detalleTitulo" class="fw-bold mb-2"></h3>
-      <p id="detalleTexto" class="mb-3"></p>
+<div id="panelDetalle" class="card text-bg-dark border-secondary mt-4 p-4 p-md-5 d-none position-relative">
       
- 
-      <div class="ratio ratio-16x9 mt-auto">
-        <iframe id="detalleVideo" src="" title="Video" allowfullscreen></iframe>
+      <!-- Botón para cerrar -->
+      <button type="button" id="btnCerrarDetalle" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" aria-label="Cerrar"></button>
+
+      <div class="row g-4 align-items-start">
+        <div class="col-12 col-md-4 text-center">
+          <img id="detalleImg" src="" alt="" class="img-fluid rounded shadow w-100">
+        </div>
+
+        <div class="col-12 col-md-8 d-flex flex-column">
+          <h3 id="detalleTitulo" class="fw-bold mb-2 pe-4"></h3>
+          <p id="detalleTexto" class="mb-3"></p>
+          
+          <div class="ratio ratio-16x9 mt-auto">
+            <iframe id="detalleVideo" src="" title="Video" allowfullscreen></iframe>
+          </div>
+        </div>
       </div>
     </div>
-
-  </div>
 </div>
 </div>  
 
-    </section>
+    </article>
 
-   <section class="py-4">
-    <h2 class="mb-3">Personaje secundario</h2>
+   <article class="py-4">
+    <h3 class="mb-3">Personaje secundario</h3>
     <p class="mb-4">Películas en las que interpreta personajes relevantes, pero la historia no gira principalmente alrededor de él.</p>
 
 <div >
@@ -177,7 +179,7 @@
           <img src="img/actuacion/secundario/cloud.jpg" class="card-img-top object-fit-cover" alt="David Bowie como Cloud en The Looking Glass Murders">
         </div>
         <div class="card-body">
-          <h3 class="card-title">1970 — The Looking Glass Murders</h3>
+          <h4 class="card-title">1970 — The Looking Glass Murders</h4>
           <p class="card-text">Cloud.<br>
             Producción televisiva derivada de Pierrot in Turquoise.</p>
         </div>
@@ -191,7 +193,7 @@
           <img src="img/actuacion/secundario/colin-morris.jpg" class="card-img-top object-fit-cover" alt="David Bowie como Colin Morris en Into the Night">
         </div>
         <div class="card-body">
-          <h3 class="card-title">1985 — Into the Night</h3>
+          <h4 class="card-title">1985 — Into the Night</h4>
           <p class="card-text">Colin Morris.</p>
         </div>
       </div>
@@ -204,7 +206,7 @@
           <img src="img/actuacion/secundario/vendice-partners.jpg" class="card-img-top object-fit-cover" alt="David Bowie como Vendice Partners en Absolute Beginners">
         </div>
         <div class="card-body">
-          <h3 class="card-title">1986 — Absolute Beginners</h3>
+          <h4 class="card-title">1986 — Absolute Beginners</h4>
           <p class="card-text">Vendice Partners.</p>
         </div>
       </div>
@@ -217,7 +219,7 @@
           <img src="img/actuacion/secundario/ponciopilato.jpg" class="card-img-top object-fit-cover" alt="David Bowie como Poncio Pilato en The Last Temptation of Christ">
         </div>
         <div class="card-body">
-          <h3 class="card-title">1988 — The Last Temptation of Christ</h3>
+          <h4 class="card-title">1988 — The Last Temptation of Christ</h4>
           <p class="card-text">Poncio Pilato.</p>
         </div>
       </div>
@@ -232,7 +234,7 @@
           <img src="img/actuacion/secundario/monte.jpg" class="card-img-top object-fit-cover" alt="David Bowie como Monte en The Linguini Incident">
         </div>
         <div class="card-body">
-          <h3 class="card-title">1991 — The Linguini Incident</h3>
+          <h4 class="card-title">1991 — The Linguini Incident</h4>
           <p class="card-text">Monte.</p>
         </div>
       </div>
@@ -245,7 +247,7 @@
           <img src="img/actuacion/secundario/phillip-jeffries.jpg" class="card-img-top object-fit-cover" alt="David Bowie como Phillip Jeffries en Twin Peaks: Fire Walk with Me">
         </div>
         <div class="card-body">
-          <h3 class="card-title">1992 — Twin Peaks: Fire Walk with Me</h3>
+          <h4 class="card-title">1992 — Twin Peaks: Fire Walk with Me</h4>
           <p class="card-text">Phillip Jeffries.<br>
             Aparición breve, pero con un personaje muy importante para el universo de David Lynch.</p>
         </div>
@@ -259,7 +261,7 @@
           <img src="img/actuacion/secundario/andy-warhol.jpg" class="card-img-top object-fit-cover" alt="David Bowie como Andy Warhol en Basquiat">
         </div>
         <div class="card-body">
-          <h3 class="card-title">1996 — Basquiat</h3>
+          <h4 class="card-title">1996 — Basquiat</h4>
           <p class="card-text">Andy Warhol.</p>
         </div>
       </div>
@@ -272,7 +274,7 @@
           <img src="img/actuacion/secundario/jack-sikora.jpg" class="card-img-top object-fit-cover" alt="David Bowie como Jack Sikora en Il Mio West">
         </div>
         <div class="card-body">
-          <h3 class="card-title">1998 — Il Mio West (Gunslinger's Revenge)</h3>
+          <h4 class="card-title">1998 — Il Mio West (Gunslinger's Revenge)</h4>
           <p class="card-text">Jack Sikora.</p>
         </div>
       </div>
@@ -287,7 +289,7 @@
           <img src="img/actuacion/secundario/bernie.jpg" class="card-img-top object-fit-cover" alt="David Bowie como Bernie en Everybody Loves Sunshine">
         </div>
         <div class="card-body">
-          <h3 class="card-title">1999 — Everybody Loves Sunshine</h3>
+          <h4 class="card-title">1999 — Everybody Loves Sunshine</h4>
           <p class="card-text">Bernie.</p>
         </div>
       </div>
@@ -300,7 +302,7 @@
           <img src="img/actuacion/secundario/william-rice.jpg" class="card-img-top object-fit-cover" alt="David Bowie como William Rice en Mr. Rice's Secret">
         </div>
         <div class="card-body">
-          <h3 class="card-title">2000 — Mr. Rice's Secret</h3>
+          <h4 class="card-title">2000 — Mr. Rice's Secret</h4>
           <p class="card-text">William Rice.<br>
             Tiene un papel importante en la trama, aunque no es el único protagonista.</p>
         </div>
@@ -314,7 +316,7 @@
           <img src="img/actuacion/secundario/nikola-tesla.jpg" class="card-img-top object-fit-cover" alt="David Bowie como Nikola Tesla en The Prestige">
         </div>
         <div class="card-body">
-          <h3 class="card-title">2006 — The Prestige</h3>
+          <h4 class="card-title">2006 — The Prestige</h4>
           <p class="card-text">Nikola Tesla.<br>
             Un personaje secundario muy significativo.</p>
         </div>
@@ -328,7 +330,7 @@
           <img src="img/actuacion/secundario/maltazard.jpg" class="card-img-top object-fit-cover" alt="Maltazard en Arthur y los Minimoys">
         </div>
         <div class="card-body">
-          <h3 class="card-title">2006 — Arthur y los Minimoys</h3>
+          <h4 class="card-title">2006 — Arthur y los Minimoys</h4>
           <p class="card-text">Maltazard (voz).<br>
             Antagonista de la historia.</p>
         </div>
@@ -342,7 +344,7 @@
           <img src="img/actuacion/secundario/cyrus-ogilvie.jpg" class="card-img-top object-fit-cover" alt="David Bowie como Cyrus Ogilvie en August">
         </div>
         <div class="card-body">
-          <h3 class="card-title">2008 — August</h3>
+          <h4 class="card-title">2008 — August</h4>
           <p class="card-text">Cyrus Ogilvie.</p>
         </div>
       </div>
@@ -358,10 +360,10 @@
   </div>
 </div>
 
-   </section> 
+   </article> 
 
-<section class="seccion-naranja p-4 p-md-5 rounded my-5">
-  <h2 class="mb-3">Apariciones, cameos y participaciones breves</h2>
+<article class="seccion-naranja p-4 p-md-5 rounded my-5">
+  <h3 class="mb-3">Apariciones, cameos y participaciones breves</h3>
   <p>Cortometrajes experimentales, intervenciones breves y apariciones como él mismo que completan su recorrido frente a cámara a lo largo de distintas décadas.</p>
 <div class= "my-4">
   <!-- 8 fotos: en celular 1 col, en compu 4 cols (2 hileras) -->
@@ -374,7 +376,7 @@
       <div class="ratio ratio-1x1 cuadro-influencia">
         <img src="img/actuacion/cameos/1969-the-image.jpg" class="w-100 h-100 object-fit-cover" alt="David Bowie 1969 — The Image">
         <div class="capa-color">
-          <h3>1969 — The Image</h3>
+          <h4>1969 — The Image</h4>
           <p class="texto-oculto mb-0">The Boy. Cortometraje experimental.</p>
         </div>
       </div>
@@ -385,7 +387,7 @@
       <div class="ratio ratio-1x1 cuadro-influencia">
         <img src="img/actuacion/cameos/1969-the-virgin-soldiers.jpg" class="w-100 h-100 object-fit-cover" alt="David Bowie 1969 — The Virgin Soldiers">
         <div class="capa-color">
-          <h3>1969 — The Virgin Soldiers</h3>
+          <h4>1969 — The Virgin Soldiers</h4>
           <p class="texto-oculto mb-0">Soldado sin acreditar.</p>
         </div>
       </div>
@@ -396,7 +398,7 @@
       <div class="ratio ratio-1x1 cuadro-influencia">
         <img src="img/actuacion/cameos/1981-christiane-f.jpg" class="w-100 h-100 object-fit-cover" alt="David Bowie 1981 — Christiane F">
         <div class="capa-color">
-          <h3>1981 — Christiane F</h3>
+          <h4>1981 — Christiane F</h4>
           <p class="texto-oculto mb-0">Él mismo, mediante imágenes de conciertos.</p>
         </div>
       </div>
@@ -407,7 +409,7 @@
       <div class="ratio ratio-1x1 cuadro-influencia">
         <img src="img/actuacion/cameos/1982-the-snowman.jpg" class="w-100 h-100 object-fit-cover" alt="David Bowie 1982 — The Snowman">
         <div class="capa-color">
-          <h3>1982 — The Snowman</h3>
+          <h4>1982 — The Snowman</h4>
           <p class="texto-oculto mb-0">James adulto, en una introducción alternativa.</p>
         </div>
       </div>
@@ -420,7 +422,7 @@
       <div class="ratio ratio-1x1 cuadro-influencia">
         <img src="img/actuacion/cameos/1983-yellowbeard.jpg" class="w-100 h-100 object-fit-cover" alt="David Bowie 1983 — Yellowbeard">
         <div class="capa-color">
-          <h3>1983 — Yellowbeard</h3>
+          <h4>1983 — Yellowbeard</h4>
           <p class="texto-oculto mb-0">The Shark. Cameo sin acreditar.</p>
         </div>
       </div>
@@ -431,7 +433,7 @@
       <div class="ratio ratio-1x1 cuadro-influencia">
         <img src="img/actuacion/cameos/2001-zoolander.jpg" class="w-100 h-100 object-fit-cover" alt="David Bowie 2001 — Zoolander">
         <div class="capa-color">
-          <h3>2001 — Zoolander</h3>
+          <h4>2001 — Zoolander</h4>
           <p class="texto-oculto mb-0">Él mismo. Juez de la competencia de modelaje.</p>
         </div>
       </div>
@@ -442,7 +444,7 @@
       <div class="ratio ratio-1x1 cuadro-influencia">
         <img src="img/actuacion/cameos/2003-the-rutles-2-cant-buy-me-lunch.jpg" class="w-100 h-100 object-fit-cover" alt="David Bowie 2003 — The Rutles 2: Can't Buy Me Lunch">
         <div class="capa-color">
-          <h3>2003 — The Rutles 2: Can't Buy Me Lunch</h3>
+          <h4>2003 — The Rutles 2: Can't Buy Me Lunch</h4>
           <p class="texto-oculto mb-0">Aparición como él mismo.</p>
         </div>
       </div>
@@ -453,7 +455,7 @@
       <div class="ratio ratio-1x1 cuadro-influencia">
         <img src="img/actuacion/cameos/2009-bandslam.jpg" class="w-100 h-100 object-fit-cover" alt="David Bowie 2009 — Bandslam">
         <div class="capa-color">
-          <h3>2009 — Bandslam</h3>
+          <h4>2009 — Bandslam</h4>
           <p class="texto-oculto mb-0">Aparición como él mismo.</p>
         </div>
       </div>
@@ -461,7 +463,8 @@
 
   </div>
 </div>
-   </section>
+   </article>
+  </section>
 <section class="my-5">
   <h2 class="mb-4">En teatro</h2>
 
