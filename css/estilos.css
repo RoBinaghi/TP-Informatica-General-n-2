@@ -1,173 +1,149 @@
-body {
+/* ---------- VARIABLES (paleta del sitio) ---------- */
+:root {
+  --naranja: #ff913f;
+  --rojo: #d62338;
+  --celeste: #00ade3;
+  --petroleo: #245e6a;
+  --crema: #fff3d6;
+  --violeta-oscuro: #0d0010;
+  --violeta-medio: #1d0a24;
+}
 
-min-height: 100vh;
+/* ---------- BASE ---------- */
+/* html con 100% de alto: así body puede usar % en vez de vh */
+html { height: 100%; }
+
+body {
+  min-height: 100%;
   background-color: #0c0c0c;
   background-image: url("../img/vida/fondo-estrellas.svg");
-  background-repeat: no-repeat;     
-  background-size: cover; /* estira la imagen para que cubra todo el ancho y alto */
+  background-repeat: no-repeat;
+  background-size: cover;
   background-position: center;
-  background-attachment: fixed; /* el fondo queda fijo al hacer scroll */
-  color: #fff3d6;
+  background-attachment: fixed;
+  color: var(--crema);
   font-family: "Roboto", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
-  font-variation-settings: "wdth" 100;
 }
 
-/*  tipografía de los títulos */
 h1, h2, h3 {
-font-family: "Anton SC", sans-serif;
+  font-family: "Anton SC", sans-serif;
   font-weight: 400;
-  font-style: normal;
-  letter-spacing: 2px;/*separacion de letra*/
+  letter-spacing: 2px;
 }
 
-/*  pseudo-clases de enlaces, en orden link, visited, hover, active */
-a:link {
-  color: #00ade3;
+/* Enlaces: orden link, visited, hover, active */
+a:link,
+a:visited { color: var(--celeste); }
+a:hover   { color: var(--naranja); }
+a:active  { color: var(--crema); }
+
+/* Clase que usa JavaScript para esconder elementos. NO BORRAR. */
+.oculto { display: none; }
+
+.titulo-pagina {
+  font-size: 48px;
+  color: #ffffff;
+  border-bottom: 3px solid var(--naranja);
+  padding-top: 2.5rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
 }
 
-a:visited {
-  color: #00ade3;
+.titulo-seccion {
+  font-size: 29px;
+  color: #ffffff;
+  margin-bottom: 1rem;
 }
 
-a:hover {
-  color: #ff913f;
+.intro {
+  font-size: 18px;
+  padding-top: 1.5rem;
+  padding-bottom: 1rem;
 }
 
-a:active {
-  color: #fff3d6;
-}
-
-/* display none. Es la clase que usa JavaScript para esconder elementos.
-  NO BORRAR para usar en la guitarra, el filtro, las fichas y el formulario. */
-.oculto {
-  display: none;
-}
-
-/* MENÚ HAMBURGUESA (navbar de Bootstrap)  */
-
+/* ---------- MENÚ (navbar de Bootstrap) ---------- */
 .barra {
-  background-color: #0d0010;
-  border-bottom: 2px solid #ff913f;
+  background-color: var(--violeta-oscuro);
+  border-bottom: 2px solid var(--naranja);
 }
 
-/* "Bowie" a la izquierda (tipografía) */
 .barra .marca {
-font-family: "Roboto", sans-serif;
-  font-optical-sizing: auto;
   font-weight: 700;
-  font-style: normal;
-  font-variation-settings: "wdth" 100;
-  font-size: 2rem;
-  color: #ff913f;
+  font-size: 32px;
+  color: var(--naranja);
 }
 
+/* Logo de la barra: el alto va en rem porque su padre no tiene alto definido
+   (un % de alto no funcionaría) y el ancho se calcula solo */
+.barra .logo-nav {
+  height: 2.375rem;
+  width: auto;
+  display: block;
+}
 
 .barra .navbar-nav {
   padding-top: 0.8rem;
   padding-bottom: 0.8rem;
 }
 
-/*  color y text-transform */
 .barra .nav-link {
-  color: #fff3d6;
+  color: var(--crema);
   text-transform: uppercase;
   font-weight: 500;
 }
 
-/*  hover */
-.barra .nav-link:hover {
-  color: #ff913f;
-}
+.barra .nav-link:hover,
+.barra .nav-link.active { color: var(--naranja); }
 
-/* La sección en la que estoy */
-.barra .nav-link.active {
-  color: #ff913f;
-}
-
-/* Los submenús (dropdown de Bootstrap) —  border */
-.barra .dropdown-menu {
-  background-color: #1d0a24;
+/* Submenús del menú y lista del filtro de Alter ego: mismo aspecto */
+.barra .dropdown-menu,
+.menu-filtro {
+  background-color: var(--violeta-medio);
   border: none;
-  border-left: 3px solid #ff913f;
+  border-left: 3px solid var(--naranja);
 }
 
-.barra .dropdown-item {
-  color: #fff3d6;
+.barra .dropdown-item,
+.menu-filtro .dropdown-item { color: var(--crema); }
+
+.barra .dropdown-item:hover,
+.menu-filtro .dropdown-item:hover {
+  background-color: var(--naranja);
+  color: var(--violeta-oscuro);
 }
 
-.barra .dropdown-item:hover {
-  background-color: #ff913f;
-  color: #0d0010;
-}
-
-/* La página en la que estoy, dentro del submenú */
-.barra .dropdown-item.active {
+.barra .dropdown-item.active,
+.menu-filtro .dropdown-item.active {
   background-color: transparent;
-  color: #ff913f;
+  color: var(--naranja);
   font-weight: 500;
 }
 
-
-/* ---------- TÍTULO Y TEXTO DE ENTRADA ---------- */
-
-/* Título grande de la página (tipografía /  border y padding) */
-.titulo-pagina {
-font-family: "Anton SC", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-  letter-spacing: 2px;
-  font-size: 3rem;
-  color: #ffffff;
-  border-bottom: 3px solid #ff913f;
-  padding-top: 2.5rem;
-  padding-bottom: 0.5rem;
-  margin-bottom: 1rem;
-}
-
-.intro {
-  font-size: 1.15rem;
-  padding-top: 1.5rem;
-  padding-bottom: 1rem;
-}
-
-
-/* PIE DE PÁGINA */
-
-/* background-color, color, text-align / padding y margin */
+/* ---------- PIE DE PÁGINA ---------- */
 .pie {
-  background-color: #ff913f;
-  color: #0d0010;
+  background-color: var(--naranja);
+  color: var(--violeta-oscuro);
   text-align: center;
   padding-top: 1.2rem;
   padding-bottom: 1.2rem;
   margin-top: 3rem;
 }
 
-.pie p {
-  margin-bottom: 0.2rem;
-}
+.pie p { margin-bottom: 0.2rem; }
 
 .pie a:link,
 .pie a:visited {
-  color: #0d0010;
+  color: var(--violeta-oscuro);
   font-weight: 500;
 }
 
-/* ==========================================
-   ESTILOS DE LA PORTADA CON VIDEO (HERO)
-   ayuda IA en esta parte:
-   - transform: translate(-50%, -50%) → centra el video moviéndolo la mitad de su tamaño.
-   - object-fit: cover → el video cubre la caja sin deformarse (recorta lo que sobra).
-   ========================================== */
-
-/* Contenedor principal de la portada */
+/* ---------- INDEX: PORTADA CON VIDEO ----------
+   translate(-50%, -50%) centra el video; object-fit: cover lo recorta sin deformar.
+   El alto va en rem porque el padre (body) tiene alto automático y un % no funcionaría */
 .hero {
   position: relative;
   width: 100%;
-  height: 70vh; /* Ocupa el 70% de la altura de la pantalla (sin video: se ve el fondo de estrellas) */
+  height: 28rem;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -175,7 +151,6 @@ font-family: "Anton SC", sans-serif;
   align-items: center;
 }
 
-/* Video ajustado al tamaño de la pantalla */
 .video-fondo {
   position: absolute;
   top: 50%;
@@ -184,95 +159,67 @@ font-family: "Anton SC", sans-serif;
   min-height: 100%;
   width: auto;
   height: auto;
-  z-index: 1; /* Queda al fondo de todo */
+  z-index: 1;
   transform: translate(-50%, -50%);
   object-fit: cover;
 }
 
-/* Capa translúcida negra para dar contraste a las letras */
 .overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.55); /* Oscurece levemente el video */
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
   z-index: 2;
 }
 
-/* Header / Menú superpuesto en la parte superior */
 .header-portada {
   position: relative;
-  z-index: 3; /* Queda por encima del video y del overlay */
+  z-index: 3;
   width: 100%;
-  max-width: 960px;
-  margin-top: 20px;
+  max-width: 60rem;
+  margin-top: 1.25rem;
 }
 
-/* Texto centrado superpuesto */
 .contenido-portada {
   position: relative;
-  z-index: 3; /* Queda por encima del video */
+  z-index: 3;
   text-align: center;
   color: #ffffff;
-  margin-bottom: auto;
   margin-top: auto;
-  padding: 0 20px;
+  margin-bottom: auto;
+  padding: 0 1.25rem;
 }
 
-.titulo-portada {
-  font-size: 2.5rem;
-  font-weight: 800;
-  letter-spacing: 2px;
-  color: #ffa500;
-  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
-  margin-bottom: 10px;
+/* ---------- INDEX: TARJETAS INTERACTIVAS ---------- */
+.tarjeta-interactiva { cursor: pointer; }
+
+.tarjeta-interactiva .card-img {
+  height: 18.75rem;
+  object-fit: cover;
+  transition: transform 0.35s ease;
 }
 
-.subtitulo-portada {
-  font-size: 1.2rem;
-  color: #ffffff;
-  margin-bottom: 25px;
-  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8);
-}
-
-/* ---------- INDEX: TARJETAS ----------
-   - cursor: pointer → muestra la "manito" al pasar el mouse.
-   - transition → hace que los cambios (color, tamaño) sean graduales.
-   - transform: scale(1.04) → agranda la imagen un 4 %.
-   - opacity → transparencia (0 invisible, 1 visible).
-   - max-height → alto máximo; con 0 esconde el texto.
-   - pointer-events: none → el elemento no recibe clics.
-   - object-fit: cover → la imagen llena su caja sin deformarse. */
-
-.tarjeta-interactiva {
-  cursor: pointer;
-}
-
-/* Fondo ligeramente oscuro por defecto para que el título siempre se lea bien */
 .tarjeta-interactiva .capa-superpuesta {
   background-color: rgba(0, 0, 0, 0.35);
   transition: background-color 0.35s ease;
 }
 
-/* Estado oculto del texto extra y el botón */
 .tarjeta-interactiva .detalle-oculto {
   max-height: 0;
   opacity: 0;
   overflow: hidden;
-  pointer-events: none; /* Evita clics accidentales cuando está oculto */
+  pointer-events: none;
   transition: max-height 0.35s ease, opacity 0.35s ease;
 }
 
-/* Activación tanto al pasar el mouse (:hover) como al hacer clic (.activa) */
+/* Se activa con el mouse (:hover) o con un toque en celular (.activa) */
 .tarjeta-interactiva:hover .capa-superpuesta,
 .tarjeta-interactiva.activa .capa-superpuesta {
-  background-color: rgba(0, 0, 0, 0.72); /* Se oscurece más */
+  background-color: rgba(0, 0, 0, 0.72);
 }
 
 .tarjeta-interactiva:hover .detalle-oculto,
 .tarjeta-interactiva.activa .detalle-oculto {
-  max-height: 200px; /* Espacio suficiente para el texto y el botón */
+  max-height: 12.5rem;
   opacity: 1;
   pointer-events: auto;
 }
@@ -282,37 +229,20 @@ font-family: "Anton SC", sans-serif;
   transform: scale(1.04);
 }
 
-.tarjeta-interactiva .card-img {
-  height: 300px; /* Ajusta la altura a tu gusto */
-  object-fit: cover; /* Recorta la imagen proporcionalmente sin estirarla */
-  transition: transform 0.35s ease;
-}
-
-/* ---------- CARRUSELES (Actuación y Álbumes) ----------
-   - gap → espacio entre los elementos del flexbox.
-   - flex: 0 0 44% → cada póster ocupa el 44 % del ancho y no se estira ni se achica.
-   - aspect-ratio → mantiene la proporción (2/3 vertical, 1/1 cuadrado).
-   - scroll-behavior: smooth → el desplazamiento es suave.
-   - scrollbar-width / ::-webkit-scrollbar → esconden la barra de desplazamiento.
-   - border-radius → redondea las esquinas.
-   - transform, transition, filter: brightness → movimiento y brillo de las flechas y pósters.
-   - calc() → hace una cuenta dentro del CSS (28 % menos 0.75rem). */
-/* 1. BASE: CELULAR (Mobile First - menos de 576px) */
+/* ---------- CARRUSEL DE PÓSTERS (Actuación) ---------- */
 .carrusel-vertical {
   display: flex;
   gap: 0.75rem;
   overflow-x: auto;
   scroll-behavior: smooth;
-  scrollbar-width: none; /* Oculta barra en Firefox */
+  scrollbar-width: none;
 }
 
-.carrusel-vertical::-webkit-scrollbar {
-  display: none; /* Oculta barra en Chrome, Safari y Edge */
-}
+.carrusel-vertical::-webkit-scrollbar { display: none; }
 
 .poster-item {
-  flex: 0 0 44%;          /* En celular muestra 2 pósters y asoma el 3ro */
-  aspect-ratio: 2 / 3;    /* Proporción vertical */
+  flex: 0 0 44%;
+  aspect-ratio: 2 / 3;
   overflow: hidden;
   border-radius: 0.375rem;
 }
@@ -323,34 +253,15 @@ font-family: "Anton SC", sans-serif;
   object-fit: cover;
   transition: transform 0.3s ease, filter 0.3s ease;
 }
-/*Para que se vean cuadradas las imagenes*/
-.carrusel-cuadrado {
-  display: flex;
-  gap: 0.75rem;
-  overflow-x: auto;
-  scroll-behavior: smooth;
-  scrollbar-width: none; /* Oculta barra en Firefox */
-}
 
-.carrusel-cuadrado::-webkit-scrollbar {
-  display: none; /* Oculta barra en Chrome, Safari y Edge */
-}
-
-/* CORRECCIÓN: acá estaban repetidas las reglas .poster-item y .poster-item img
-   (con aspect-ratio 2/3), entonces los álbumes nunca quedaban cuadrados.
-   Ahora solo los pósters DENTRO del carrusel cuadrado son 1:1. */
-.carrusel-cuadrado .poster-item {
-  aspect-ratio: 1 / 1;    /* Proporción cuadrada para las portadas de discos */
-}
-
-/* Estilo de los botones de flecha */
+/* Botones de flecha (Actuación y Pinturas): círculo de tamaño fijo en rem */
 .btn-flecha {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   z-index: 10;
-  width: 42px;
-  height: 42px;
+  width: 2.625rem;
+  height: 2.625rem;
   border-radius: 50%;
   background-color: rgba(0, 0, 0, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.3);
@@ -365,25 +276,14 @@ font-family: "Anton SC", sans-serif;
   transform: translateY(-50%) scale(1.08);
 }
 
-/* Ubicación izquierda y derecha */
-.flecha-izq {
-  left: 10px;
-}
+.flecha-izq { left: 0.625rem; }
+.flecha-der { right: 0.625rem; }
 
-.flecha-der {
-  right: 10px;
-}
-
-/* ---------- ESTILOS DE LA PÁGINA ÁLBUMES ----------
-   - inset: 0 → ocupa toda la caja (es top, right, bottom y left en 0 a la vez).
-   - aspect-ratio, object-fit, opacity, transition, transform, cursor, border-radius (ver arriba).
-   - letter-spacing → espacio entre letras. width: fit-content → ancho justo del contenido. */
-/* Tarjeta de la galería inferior */
-/* Galería inferior de 28 álbumes */
+/* ---------- ÁLBUMES: GALERÍA (la arma js/albumesinfo.js) ---------- */
 .tarjeta-album {
   position: relative;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 0.5rem;
   cursor: pointer;
   aspect-ratio: 1 / 1;
 }
@@ -407,33 +307,26 @@ font-family: "Anton SC", sans-serif;
   transition: opacity 0.3s ease;
 }
 
-.tarjeta-album:hover img {
-  transform: scale(1.06);
-}
-
-.tarjeta-album:hover .overlay-album {
-  opacity: 1;
-}
+.tarjeta-album:hover img { transform: scale(1.06); }
+.tarjeta-album:hover .overlay-album { opacity: 1; }
 
 .badge-anio {
   display: inline-block;
   border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 4px;
-  padding: 2px 8px;
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
+  border-radius: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  font-size: 12px;
+  letter-spacing: 1px;
   width: fit-content;
 }
 
-/* =========================================================================
-   CARRUSEL 3D COVERFLOW (GSAP)
-   ========================================================================= */
+/* ---------- ÁLBUMES: CARRUSEL 3D COVERFLOW (GSAP) ---------- */
 .carrusel-3d-section {
   --bg-carrusel: #121212;
-  --min-size: 210px;
+  --min-size: 13.125rem;
   position: relative;
   width: 100%;
-  height: 520px;
+  height: 32.5rem;
   overflow: hidden;
   background: var(--bg-carrusel);
 }
@@ -449,17 +342,18 @@ font-family: "Anton SC", sans-serif;
   overflow: hidden;
   position: relative;
   transform-style: preserve-3d;
-  perspective: 800px;
+  perspective: 50rem;
   touch-action: pan-y;
 }
 
+/* Cada tapa: 22% del ancho y cuadrada (aspect-ratio). Nunca baja del tamaño mínimo */
 .carrusel-3d-section .box {
   transform-style: preserve-3d;
   position: absolute;
   top: 44%;
   left: 50%;
-  height: 22vmin;
-  width: 22vmin;
+  width: 22%;
+  aspect-ratio: 1 / 1;
   min-height: var(--min-size);
   min-width: var(--min-size);
   display: none;
@@ -468,71 +362,64 @@ font-family: "Anton SC", sans-serif;
 
 .carrusel-3d-section .box img {
   position: absolute;
+  inset: 0;
   height: 100%;
   width: 100%;
-  top: 0;
-  left: 0;
   object-fit: cover;
-  border-radius: 4px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+  border-radius: 0.25rem;
+  box-shadow: 0 0.75rem 1.875rem rgba(0, 0, 0, 0.7);
 }
 
-/* Reflejo inferior estilo Cover Flow */
-.carrusel-3d-section .box::after {
-  content: '';
+/* Reflejo inferior (para navegadores sin -webkit-box-reflect) */
+.carrusel-3d-section .box::after,
+.carrusel-3d-section .box::before {
+  content: "";
   position: absolute;
   top: 50%;
   left: 50%;
   height: 100%;
   width: 100%;
+  pointer-events: none;
+}
+
+.carrusel-3d-section .box::after {
   background-image: var(--src);
   background-size: cover;
-  transform: translate(-50%, -50%) rotate(180deg) translate(0, -100%) translate(0, -0.5vmin);
+  transform: translate(-50%, -50%) rotate(180deg) translate(0, -100%) translate(0, -0.25rem);
   opacity: 0.45;
-  pointer-events: none;
 }
 
 .carrusel-3d-section .box::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  height: 100%;
-  width: 100%;
   background: linear-gradient(var(--bg-carrusel) 45%, transparent);
-  transform: translate(-50%, -50%) rotate(180deg) translate(0, -100%) translate(0, -0.5vmin) scale(1.01);
+  transform: translate(-50%, -50%) rotate(180deg) translate(0, -100%) translate(0, -0.25rem) scale(1.01);
   z-index: 2;
-  pointer-events: none;
 }
 
 @supports (-webkit-box-reflect: below) {
   .carrusel-3d-section .box {
-    -webkit-box-reflect: below 0.5vmin linear-gradient(transparent 0 55%, rgba(255, 255, 255, 0.4) 100%);
+    -webkit-box-reflect: below 0.25rem linear-gradient(transparent 0 55%, rgba(255, 255, 255, 0.4) 100%);
   }
 
   .carrusel-3d-section .box::after,
-  .carrusel-3d-section .box::before {
-    display: none;
-  }
+  .carrusel-3d-section .box::before { display: none; }
 }
 
-/* Controles circulares inferiores */
 .carrusel-3d-section .controls {
   position: absolute;
-  bottom: 24px;
+  bottom: 1.5rem;
   left: 50%;
   transform: translateX(-50%) scale(1.25);
   display: flex;
   justify-content: space-between;
   min-width: var(--min-size);
-  height: 44px;
-  width: 20vmin;
+  height: 2.75rem;
+  width: 20%;
   z-index: 300;
 }
 
 .carrusel-3d-section .controls button {
-  height: 48px;
-  width: 48px;
+  height: 3rem;
+  width: 3rem;
   border-radius: 50%;
   position: absolute;
   top: 0;
@@ -545,10 +432,15 @@ font-family: "Anton SC", sans-serif;
   transform: translate(0, var(--y, 0));
 }
 
+.carrusel-3d-section .controls button:hover { --y: -5%; }
+
+.carrusel-3d-section .controls button:nth-of-type(1) { right: 100%; }
+.carrusel-3d-section .controls button:nth-of-type(2) { left: 100%; }
+
 .carrusel-3d-section .controls button::before {
+  content: "";
   border: 2px solid hsl(0, 0%, 90%);
   background: linear-gradient(hsla(0, 0%, 80%, 0.65), hsl(0, 0%, 0%)) hsl(0, 0%, 0%);
-  content: '';
   box-sizing: border-box;
   position: absolute;
   top: 50%;
@@ -563,28 +455,17 @@ font-family: "Anton SC", sans-serif;
   background: linear-gradient(hsl(0, 0%, 0%), hsla(0, 0%, 80%, 0.65)) hsl(0, 0%, 0%);
 }
 
-.carrusel-3d-section .controls button:nth-of-type(1) {
-  right: 100%;
-}
-
-.carrusel-3d-section .controls button:nth-of-type(2) {
-  left: 100%;
-}
-
+/* Texto solo para lectores de pantalla (invisible) */
 .carrusel-3d-section .controls button span {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width: 0.0625rem;
+  height: 0.0625rem;
   padding: 0;
-  margin: -1px;
+  margin: -0.0625rem;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border-width: 0;
-}
-
-.carrusel-3d-section .controls button:hover {
-  --y: -5%;
 }
 
 .carrusel-3d-section .controls button svg {
@@ -601,28 +482,26 @@ font-family: "Anton SC", sans-serif;
 }
 
 /* =========================================================================
-   PÁGINA COLABORACIONES: ESCENARIO FULLSCREEN + MODAL DE ARTÍCULOS
+   COLABORACIONES: ESCENARIO A PANTALLA COMPLETA + MODAL
+   (el prefijo body.pagina-colaboraciones-full es necesario en .carousel-item
+   para ganarle a la clase del mismo nombre de Bootstrap)
+   Mobile first: acá van las medidas de celular; en la sección de media
+   queries (al final) se agranda para compu.
    ========================================================================= */
 body.pagina-colaboraciones-full {
-  --color-primary: #ffffff;
-  --color-secondary: #000000;
-  --card-width: 340px;
-  --card-height: 482px;
-  --card-border-radius: 6px;
+  --card-width: 10.9375rem;
+  --card-height: 15.5rem;
+  --card-border-radius: 0.375rem;
 
-  color: var(--color-primary);
+  color: #ffffff;
   background-color: #111111;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background-image: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.05) 1px,
-    transparent 1px
-  );
-  background-size: 11px 11px;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0.0625rem, transparent 0.0625rem);
+  background-size: 0.6875rem 0.6875rem;
 }
 
 .colab-header-flotante {
@@ -635,11 +514,11 @@ body.pagina-colaboraciones-full {
 
 .colab-titulo-flotante {
   position: fixed;
-  top: 74px;
-  left: 24px;
+  top: 4.125rem;
+  left: 0.875rem;
   z-index: 900;
   pointer-events: none;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.85);
 }
 
 body.pagina-colaboraciones-full .carousel-container {
@@ -657,7 +536,7 @@ body.pagina-colaboraciones-full .carousel-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  perspective: 2500px;
+  perspective: 156.25rem;
 }
 
 body.pagina-colaboraciones-full .carousel-items {
@@ -670,14 +549,11 @@ body.pagina-colaboraciones-full .carousel-items {
   user-select: none;
 }
 
-body.pagina-colaboraciones-full .carousel-items.draggable {
-  cursor: grab;
-}
+body.pagina-colaboraciones-full .carousel-items.draggable { cursor: grab; }
+body.pagina-colaboraciones-full .carousel-items.draggable:active { cursor: grabbing; }
 
-body.pagina-colaboraciones-full .carousel-items.draggable:active {
-  cursor: grabbing;
-}
-
+/* Las tarjetas miden --card-width x --card-height (en rem) porque su padre
+   no tiene tamaño propio: un % daría 0 */
 body.pagina-colaboraciones-full .carousel-item {
   display: block !important;
   position: absolute;
@@ -689,7 +565,7 @@ body.pagina-colaboraciones-full .carousel-item {
   margin-top: calc(var(--card-height) / -2);
   border-radius: var(--card-border-radius);
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.55);
   transform-origin: center center;
   user-select: none;
   cursor: pointer;
@@ -699,489 +575,192 @@ body.pagina-colaboraciones-full .carousel-item {
 }
 
 body.pagina-colaboraciones-full .carousel-item:hover {
-  box-shadow: 0 12px 32px rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0.75rem 2rem rgba(255, 255, 255, 0.18);
 }
 
-body.pagina-colaboraciones-full .card__number {
+.card__number {
   position: absolute;
-  top: 10px;
-  left: 10px;
+  top: 0.625rem;
+  left: 0.625rem;
   font-family: "Oswald", sans-serif;
   font-size: 14px;
-  letter-spacing: 0.05em;
+  font-weight: 600;
+  letter-spacing: 1px;
   color: rgba(255, 255, 255, 0.9);
   background: rgba(0, 0, 0, 0.55);
-  padding: 2px 7px;
-  border-radius: 3px;
+  padding: 0.125rem 0.4375rem;
+  border-radius: 0.1875rem;
   z-index: 10;
-  font-weight: 600;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 0.0625rem 0.125rem rgba(0, 0, 0, 0.5);
 }
 
-body.pagina-colaboraciones-full .card__label {
+.card__label {
   position: absolute;
   bottom: 0;
   left: 0;
   width: 100%;
-  padding: 24px 12px 10px;
+  padding: 1.5rem 0.75rem 0.625rem;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.88), transparent);
   color: #ffffff;
   font-family: "Oswald", sans-serif;
-  font-size: 0.95rem;
-  letter-spacing: 0.04em;
+  font-size: 15px;
+  letter-spacing: 1px;
   opacity: 0;
   transition: opacity 0.25s ease;
   pointer-events: none;
 }
 
-body.pagina-colaboraciones-full .carousel-item:hover .card__label {
-  opacity: 1;
-}
+body.pagina-colaboraciones-full .carousel-item:hover .card__label { opacity: 1; }
 
-body.pagina-colaboraciones-full .switch {
+.switch {
   position: fixed;
-  bottom: 20px;
+  bottom: 0.75rem;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 16px;
+  gap: 0.375rem;
   background-color: #222;
-  background-image: radial-gradient(
-    rgba(255, 255, 255, 0.015) 1px,
-    transparent 0
-  );
-  background-size: 7px 7px;
-  background-position: -1px -1px;
-  padding: 10px 22px;
-  border-radius: 4px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.015) 0.0625rem, transparent 0);
+  background-size: 0.4375rem 0.4375rem;
+  background-position: -0.0625rem -0.0625rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.25rem;
   z-index: 1000;
-  max-width: 95vw;
-  transition: padding 0.3s ease-in-out;
+  max-width: 95%;
 }
 
-body.pagina-colaboraciones-full .switch-button {
+.switch-button {
   background: none;
   border: none;
   color: #666;
   cursor: pointer;
   font-family: "Oswald", sans-serif;
-  font-size: 14px;
-  letter-spacing: 0.06em;
-  padding: 5px 10px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 0.25rem 0.375rem;
   position: relative;
-  transition: all 0.3s ease-in-out;
+  transition: color 0.3s ease-in-out;
 }
 
-body.pagina-colaboraciones-full .switch-button:hover {
-  color: #cccccc;
-}
+.switch-button:hover { color: #cccccc; }
+.switch-button-current { color: #f0f0f0; }
 
-body.pagina-colaboraciones-full .switch-button-current {
-  color: #f0f0f0;
-}
-
-body.pagina-colaboraciones-full .indicator-dot {
+.indicator-dot {
   position: absolute;
-  width: 5px;
-  height: 5px;
+  width: 0.3125rem;
+  height: 0.3125rem;
   background-color: #f0f0f0;
   border-radius: 50%;
   opacity: 0;
   transition: opacity 0.3s ease-in-out;
   top: 50%;
   transform: translateY(-50%);
-  left: -6px;
+  left: -0.375rem;
 }
 
-body.pagina-colaboraciones-full .switch-button:hover .indicator-dot,
-body.pagina-colaboraciones-full .switch-button-current .indicator-dot {
-  opacity: 1;
-}
+.switch-button:hover .indicator-dot,
+.switch-button-current .indicator-dot { opacity: 1; }
 
-@media screen and (max-height: 900px) {
-  body.pagina-colaboraciones-full {
-    --card-width: 260px;
-    --card-height: 368px;
-  }
-}
+/* ---------- BIOGRAFÍA ---------- */
+.encabezado-bio .fechas-senaladas { margin-bottom: 0.4rem; }
 
-@media screen and (max-width: 768px) {
-  body.pagina-colaboraciones-full {
-    --card-width: 175px;
-    --card-height: 248px;
-  }
-
-  .colab-titulo-flotante {
-    top: 66px;
-    left: 14px;
-  }
-
-  body.pagina-colaboraciones-full .switch {
-    gap: 6px;
-    padding: 8px 10px;
-    bottom: 12px;
-  }
-
-  body.pagina-colaboraciones-full .switch-button {
-    font-size: 11px;
-    padding: 4px 6px;
-  }
-}
-
-
-/* BIOGRAFÍA */
-/* En Biografía, "Bowie" va en rojo y el pie en color petróleo */
-.barra .marca.bio {
-  color: #d62338;
-}
-
-.pie.bio {
-  background-color: #245e6a;
-  color: #fff3d6;
-}
-
-.pie.bio a:link,
-.pie.bio a:visited {
-  color: #fff3d6;
-}
-
-/* ---------- CARTELERA (la foto del encabezado) ----------
-   No ocupa toda la pantalla: está dentro del "container" de Bootstrap, con un marco.
- position relative en el padre y absolute en el título.
- */
-.cartelera {
-  position: relative;
-  border: 3px solid #ff913f;   /* marco naranja (Alter ego) */
-  margin-top: 1.5rem;
-}
-
-/* Biografía: sin marco y sin línea roja, pegada al menú */
-.cartelera.bio {
-  border: none;
-  margin-top: 0;
-}
-
-/* Caja un poco más baja para que el dedo siga apuntando a los ojos
-   (va junto con el width: 62% de .capa-dedo) y sin fondo, así se ven las estrellas */
-.cartelera-capas.bio {
-  padding-bottom: 37%;
-  background-color: transparent;
-}
-
-/* La cara arriba de todo: la frente toca la línea naranja del menú
-   (ayuda ia: opacity → 0 invisible, 1 normal; 0.15 = 15 %) */
-.cartelera.bio .capa-cara {
-  top: 0;
-  opacity: 0.15;
-}
-
-
-/* La foto de la Biografía, espejada (como en un espejo).
-   ayuda IA: transform: scaleX(-1) → da vuelta la imagen de izquierda a derecha. */
-.cartelera.espejada {
-  transform: scaleX(-1);
-}
-
-/* El texto del encabezado de la Biografía (título, fechas y "Recorré su vida") */
-.encabezado-bio .fechas-senaladas {
-  margin-bottom: 0.4rem;
-}
-
-.encabezado-bio .bajar {
-  display: inline-block;
-  margin-bottom: 1rem;
-}
-
-/* La imagen ocupa todo el ancho de la cartelera  */
-.cartelera img {
-  width: 100%;
-  display: block;
-}
-
-/* El título va abajo a la derecha, encima de la foto */
-.cartelera-titulo {
-  position: absolute;
-  right: 1rem;
-  bottom: 0.5rem;
-  font-family: "Oswald", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 500;
-  font-style: normal;
-  font-size: 2.2rem;
-  color: #ffffff;
+.fechas-senaladas {
+  font-size: 16px;
+  color: var(--crema);
   margin-bottom: 0;
 }
 
-.cartelera-titulo.bio {
-  color: #d62338;
-}
-
-/* ---------- TEXTO ---------- */
-
-.texto-bio {
-  padding-top: 1.5rem;
-}
+.texto-bio { padding-top: 1.5rem; }
 
 .texto-bio p {
-  font-size: 1.05rem;
+  font-size: 17px;
   margin-bottom: 1.2rem;
 }
 
-.titulo-seccion {
-  font-size: 1.8rem;
-  color: #ffffff;
-  margin-bottom: 1rem;
+/* Botón rojo que baja a la línea de tiempo */
+.boton-bajar {
+  display: inline-block;
+  font-family: "Oswald", sans-serif;
+  font-size: 19px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+  background-color: var(--rojo);
+  padding: 0.6rem 2rem;
+  border: 2px solid var(--rojo);
+  border-radius: 0.375rem;
+  margin-bottom: 2rem;
 }
 
-/* ---------- BOWIE Y SUS LOOKS ----------
-   Las 9 fotos se intercambian con JavaScript (js/biografia.js)
-   usando la clase .oculto (display: none) que está en la Parte 1.
-   (Los nombres .guitarra y .foto-guitarra se mantienen
-   para no tener que cambiar libreria.js, que anima .caja-guitarra.) */
+.boton-bajar:link,
+.boton-bajar:visited { color: var(--crema); }
 
+.boton-bajar:hover {
+  background-color: var(--naranja);
+  border-color: var(--naranja);
+  color: var(--violeta-oscuro);
+}
+
+/* Bowie y sus looks (js/biografia.js cambia las fotos con .oculto).
+   Los nombres .guitarra y .foto-guitarra se mantienen porque los usa libreria.js */
 .guitarra {
   text-align: center;
   padding-top: 1rem;
   padding-bottom: 1.5rem;
 }
 
-/* La foto: ancho en % con un máximo.
-   cursor: pointer → muestra la manito para que se note que se puede tocar */
 .guitarra .foto-guitarra {
   width: 95%;
-  max-width: 420px;
+  max-width: 26.25rem;
   cursor: pointer;
 }
 
-/* Nombre del personaje que aparece al tocar la foto */
 .nombre-look {
-  font-family: 'Oswald', sans-serif;
-  font-size: 1.5rem;
-  color: #d62338;
+  font-family: "Oswald", sans-serif;
+  font-size: 24px;
+  color: var(--rojo);
   text-transform: uppercase;
   margin-top: 0.8rem;
 }
 
-/* ---------- FOTO DE BLACKSTAR Y FUENTES ---------- */
-.foto-ancha {
-  width: 100%;
-  display: block;
-  margin-top: 1.5rem;
-}
-
-.fuentes {
-  font-size: 0.9rem;
-  padding-top: 1.5rem;
-}
-
-
-
-/* ---------- CARTELERA EN CAPAS: EL DEDO SEÑALA LOS OJOS ----------
-   La altura de la caja sale del padding-bottom en %: un padding en %
-   se calcula sobre el ANCHO, entonces 42% hace que la caja mida siempre
-   42% de alto respecto de su ancho, y las capas no se corren. */
-.cartelera-capas {
-  height: 0;
-  padding-bottom: 42%;
-  overflow: hidden;
-  background-color: #0d0010;
-}
-
-/* La cara, atrás y a la derecha. Bajada un 11% para que los ojos
-   queden a la misma altura que la punta del dedo. */
-.cartelera .capa-cara {
-  position: absolute;
-  right: 0;
-  top: 11%;
-  width: 66%;
-  z-index: 1;
-}
-
-/* Ziggy señalando, adelante y abajo a la izquierda.
-   Está ubicado para que la punta del dedo quede a la altura de los ojos. */
-.cartelera .capa-dedo {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 62%;             /* va junto con el padding-bottom de .cartelera-capas.bio */
-  z-index: 2;
-}
-
-/* Sobre la imagen queda solo el título, abajo a la derecha, encima de todo */
-.titulo-senalado {
-  position: absolute;
-  right: 4%;
-  bottom: 0;             /* apoyada sobre el borde de abajo */
-  z-index: 3;
-   font-family: "Oswald", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 600;
-  font-style: normal;   /* en negrita */
-  font-size: 1.6rem;
-  line-height: 1;        /* sin espacio extra, así la palabra se apoya en la línea */
-  color: #d62338;
-  margin-bottom: 0;
-}
-
-/* Debajo de la cartelera: años a la izquierda e invitación a la derecha*/
-
-.debajo-cartelera {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 0.6rem;
-}
-
-.fechas-senaladas {
-  font-size: 1rem;
-  color: #fff3d6;
-  margin-bottom: 0;
-}
-
-/* enlace que baja a la línea de tiempo  */
-.bajar {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-}
-
-/* Botón rojo que invita a bajar a la línea de tiempo */
-.boton-bajar {
-  display: inline-block;
-  font-family: "Oswald", sans-serif;
-  font-size: 1.2rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  text-decoration: none;
-  background-color: #d62338;
-  padding: 0.6rem 2rem;
-  border: 2px solid #d62338;
-  border-radius: 0.375rem;
-  margin-bottom: 2rem;
-}
-
-.boton-bajar:link,
-.boton-bajar:visited {
-  color: #fff3d6;
-}
-
-.boton-bajar:hover {
-  background-color: #ff913f;
-  border-color: #ff913f;
-  color: #0d0010;
-}
-
-/* ---------- LÍNEA DE TIEMPO ---------- */
-
-/* La lista sin viñetas; la línea roja es su borde izquierdo  */
-.hitos {
-  list-style: none;
-  border-left: 3px solid #d62338;
-  padding-left: 1.5rem;
-  margin-left: 0.5rem;
-  margin-top: 1.5rem;
-}
-
-/* Cada hito es "relative" para que su punto se ubique sobre la línea */
-.hito {
-  position: relative;
-  margin-bottom: 2.5rem;
-}
-
-/* El punto cuadrado sobre la línea  position absolute) */
-.punto {
-  position: absolute;
-  left: -2.2rem;
-  top: 0.4rem;
-  width: 1.1rem;
-  height: 1.1rem;
-  background-color: #ff913f;
-  border: 3px solid #0c0c0c;
-}
-
-.hito-anio {
-font-family: "Roboto", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 700;
-  font-style: normal;
-  font-variation-settings: "wdth" 100;
-  font-size: 2rem;
-  color: #ff913f;
-  margin-bottom: 0;
-}
-
-.hito-titulo {
-  font-size: 1.3rem;
-  color: #ffffff;
-}
-
-.leer-mas {
-  font-size: 0.85rem;
-  color: #00ade3;
-}
-
-.hito-texto {
-  font-size: 1.05rem;
-}
-
-/* Fotos de los hitos con marco 
- fotos miden lo mismo (mismo ancho y mismo alto).
-ayuda ia  object-fit: cover → la foto llena la caja sin deformarse
-   (recorta lo que sobra). */
-.hito-foto {
-  width: 100%;
-  max-width: 320px;
-  height: 14rem;
-  object-fit: cover;
-  display: block;
-  border: 3px solid #245e6a;
-}
-
-/* LÍNEA DE TIEMPO CON FOTOS AL COSTADO 
-   Foto a la izquierda y texto a la derecha. En celular la foto va arriba.
-   Las columnas las arma la grilla de Bootstrap en el HTML:
-   col-12 col-md-4 (foto) y col-12 col-md-8 (texto); offset-md-4 si no hay foto.
-
-  ayuda ia
-   - object-fit: cover → todas las fotos del mismo tamaño sin deformarse.
-   - content: "" → obligatorio en ::before para que el puntito aparezca.
-   - border-radius → redondea las esquinas (con 50 % hace un círculo). */
-
-/* Cada año de la línea.
-   CAMBIO : todos los años miden lo mismo (min-height), así el espacio
-   de un año al otro es siempre igual. El valor cambia según la pantalla.
-   CAMBIO : sin margin-bottom, así la línea roja no se corta entre un año y otro. */
+/* Línea de tiempo: foto a la izquierda, texto a la derecha */
 .evento {
-  padding-left: 0.75rem;   /* en celular deja lugar para el punto */
+  padding-left: 0.75rem;
   min-height: 17rem;
 }
 
-/* TODAS las fotos del mismo tamaño, con el marco petróleo de Biografía.
-   Las fotos son casi todas verticales, por eso la caja es alta.
-ayuda ia object-position: center top → al recortar, deja
-   visible la parte de arriba de la foto (las caras) en vez del centro. */
+/* Miniaturas cuadradas: ancho en % con tope en rem, y el alto sale de aspect-ratio */
 .foto-linea {
   width: 100%;
-  max-width: 5rem;         /* fotos lo más chicas posible (miniaturas) */
-  height: 5rem;
+  max-width: 5rem;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   object-position: center top;
   display: block;
-  border: 3px solid #245e6a;
+  border: 3px solid var(--petroleo);
   margin-bottom: 0;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.3s ease;
 }
 
-/* Columna del texto: la línea roja es su borde izquierdo. */
+.foto-linea:hover {
+  transform: scale(1.8);
+  z-index: 5;
+}
+
+/* La línea roja es el borde izquierdo de la columna del texto */
 .texto-linea {
-  border-left: 3px solid #d62338;
+  border-left: 3px solid var(--rojo);
   padding-left: 1.5rem;
   padding-bottom: 2rem;
   position: relative;
 }
 
-/* El punto cuadrado sobre la línea, igual al de .punto */
+/* Punto cuadrado sobre la línea */
 .texto-linea::before {
   content: "";
   position: absolute;
@@ -1189,54 +768,29 @@ ayuda ia object-position: center top → al recortar, deja
   top: 0.4rem;
   width: 1.1rem;
   height: 1.1rem;
-  background-color: #ff913f;
+  background-color: var(--naranja);
   border: 3px solid #0c0c0c;
 }
 
-/* El año (misma letra que .hito-anio) */
 .anio {
-font-family: "Roboto", sans-serif;
-  font-optical-sizing: auto;
   font-weight: 700;
-  font-style: normal;
-  font-variation-settings: "wdth" 100;
-  font-size: 1.6rem;
-  color: #ff913f;
+  font-size: 26px;
+  color: var(--naranja);
   margin-bottom: 0.3rem;
 }
 
 .texto-linea h3 {
-  font-size: 1.15rem;
+  font-size: 18px;
   color: #ffffff;
 }
 
-.texto-linea p {
-  font-size: 1rem;
-}
+.texto-linea p { font-size: 16px; }
 
-/* CAMBIO  las fotos de la línea de tiempo se agrandan al hacer clic.
-ayuda ia cursor: pointer → la manito indica que se puede tocar. */
-.foto-linea {
-  cursor: pointer;
-  position: relative;
-  transition: transform 0.3s ease;   /* ayuda IA: el agrandado es gradual */
-}
-
-/* Con el mouse encima, la foto se agranda y queda por encima del resto */
-.foto-linea:hover {
-  transform: scale(1.8);
-  z-index: 5;
-}
-
-/* El visor ocupa toda la pantalla, con fondo oscuro, y centra la foto.
- Empieza con la clase .oculto (display: none) y JavaScript se la saca. */
+/* Visor de fotos a pantalla completa (empieza con .oculto, JS se la saca) */
 .visor {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 2000;            /* por encima del menú de Bootstrap */
+  inset: 0;
+  z-index: 2000;
   background-color: rgba(0, 0, 0, 0.9);
   display: flex;
   flex-direction: column;
@@ -1246,32 +800,30 @@ ayuda ia cursor: pointer → la manito indica que se puede tocar. */
   cursor: pointer;
 }
 
-/* Necesario porque .visor tiene display: flex y vendría después de .oculto */
-.visor.oculto {
-  display: none;
-}
+/* Necesario porque .visor tiene display: flex y viene después de .oculto */
+.visor.oculto { display: none; }
 
-/* La foto grande: entra siempre en la pantalla, cada una con su tamaño */
+/* El % se calcula sobre .visor, que ocupa toda la pantalla (position: fixed) */
 .visor-foto {
-  max-width: 90vw;
-  max-height: 75vh;
-  border: 3px solid #245e6a;
+  max-width: 90%;
+  max-height: 75%;
+  border: 3px solid var(--petroleo);
 }
 
 .visor-texto {
-  color: #fff3d6;
+  color: var(--crema);
   margin-top: 1rem;
   margin-bottom: 0.3rem;
   text-align: center;
 }
 
 .visor-cerrar {
-  font-size: 0.85rem;
-  color: #ff913f;
+  font-size: 14px;
+  color: var(--naranja);
   margin-bottom: 0;
 }
 
-/* Botón para volver arriba: oculto hasta que JavaScript le agrega .visible*/
+/* Botón para volver arriba: oculto hasta que JS le agrega .visible */
 .btn-arriba {
   display: none;
   position: fixed;
@@ -1280,8 +832,8 @@ ayuda ia cursor: pointer → la manito indica que se puede tocar. */
   z-index: 10;
   width: 2.6rem;
   height: 2.6rem;
-  background-color: #d62338;
-  font-size: 1.2rem;
+  background-color: var(--rojo);
+  font-size: 19px;
   text-decoration: none;
   border-radius: 50%;
   justify-content: center;
@@ -1289,164 +841,106 @@ ayuda ia cursor: pointer → la manito indica que se puede tocar. */
 }
 
 .btn-arriba:link,
-.btn-arriba:visited {
-  color: #fff3d6;
-}
+.btn-arriba:visited { color: var(--crema); }
 
 .btn-arriba:hover {
-  background-color: #ff913f;
-  color: #0d0010;
+  background-color: var(--naranja);
+  color: var(--violeta-oscuro);
 }
 
-.btn-arriba.visible {
-  display: flex;
+.btn-arriba.visible { display: flex; }
+
+/* ---------- ALTER EGO ---------- */
+
+/* Portada baja a la altura de los ojos.
+   Altura por padding-bottom en %: se calcula sobre el ANCHO, la caja mantiene su proporción */
+.cartelera {
+  position: relative;
+  border: 3px solid var(--naranja);
+  margin-top: 1.5rem;
 }
 
-
-/* #########################################################
-   PARTE 3 — ALTER EGO (alterego.html y js/alterego.js)
-   ######################################################### */
-
-/* ---------- ALTER EGO: PORTADA BAJA, A LA ALTURA DE LOS OJOS ----------
-   La altura de la caja sale del padding-bottom en %: un padding en %
-   se calcula sobre el ANCHO. En celular mide el 37% (se ve la foto entera)
-   y desde 768px, el 20%.
-   La foto se sube con top negativo para que se vean los ojos. */
-.cartelera.cartelera-ojos {
+.cartelera-ojos {
   height: 0;
   padding-bottom: 37%;
   overflow: hidden;
 }
 
-.cartelera.cartelera-ojos img {
+.cartelera-ojos img {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
 }
 
-/* VELO: una capa negra semitransparente encima de la foto.
-   rgba(0, 0, 0, 0.5) = negro al 50 %, así la portada
-   se ve a la mitad. Tapa toda la caja. */
+/* Velo negro al 50 % que se vuelve transparente con el mouse encima */
 .cartelera-ojos .velo {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   background-color: rgba(0, 0, 0, 0.5);
   z-index: 1;
 }
 
-/* Con el mouse encima de la portada el velo se vuelve transparente
-   (alfa 0) y la foto se ve al 100 % */
-.cartelera-ojos:hover .velo {
-  background-color: rgba(0, 0, 0, 0);
-}
+.cartelera-ojos:hover .velo { background-color: rgba(0, 0, 0, 0); }
 
-/* La portada es "oculto" con display: none, pero acá la imagen es absolute;
-   nos aseguramos de que la escondida no se vea */
-.cartelera.cartelera-ojos img.oculto {
-  display: none;
-}
-
-/* El título queda adelante de la foto */
-.cartelera-ojos .cartelera-titulo {
-  z-index: 2;
+.cartelera-titulo {
+  position: absolute;
   left: 1rem;
-  right: auto;
   bottom: 0.3rem;
-  font-family: "Anton SC", sans-serif;
-  font-weight: 400;
-  letter-spacing: 2px;
-  font-size: 3rem;
+  z-index: 2;
+  font-size: 48px;
   color: #ffffff;
+  margin-bottom: 0;
 }
 
-/* ---------- ALTER EGO: FILTRO EN EL MEDIO ----------
-   En celular queda a la izquierda y desde 768px, centrado */
+/* Filtro */
 .filtro-centro {
   text-align: left;
   margin-top: 1rem;
 }
 
-/* El botón del filtro, grande y relleno para que sea lo más importante */
-.filtro-centro .boton-filtro {
-  background-color: #f88b07;
-  color: #0d0010;
-  font-family: 'Oswald', sans-serif;
-  font-size: 1.3rem;
-  padding: 0.7rem 2.5rem;
-}
-
-.filtro-centro .boton-filtro:hover,
-.filtro-centro .boton-filtro.show {
-  background-color: #fff3d6;
-  color: #0d0010;
-}
-
 .boton-filtro {
-  background-color: #1d0a24;
-  color: #fff3d6;
-  border: 2px solid #ff913f;
+  background-color: var(--violeta-medio);
+  color: var(--crema);
+  border: 2px solid var(--naranja);
   text-transform: uppercase;
   font-weight: 500;
 }
 
 .boton-filtro:hover,
 .boton-filtro.show {
-  background-color: #ff913f;
-  color: #0d0010;
+  background-color: var(--naranja);
+  color: var(--violeta-oscuro);
 }
 
-/* La lista que se abre (igual que los submenús del menú) */
-.menu-filtro {
-  background-color: #1d0a24;
-  border: none;
-  border-left: 3px solid #ff913f;
+/* El botón del filtro, grande y relleno */
+.filtro-centro .boton-filtro {
+  background-color: var(--naranja);
+  color: var(--violeta-oscuro);
+  font-family: "Oswald", sans-serif;
+  font-size: 21px;
+  padding: 0.7rem 2.5rem;
 }
 
-.menu-filtro .dropdown-item {
-  color: #fff3d6;
+.filtro-centro .boton-filtro:hover,
+.filtro-centro .boton-filtro.show {
+  background-color: var(--crema);
+  color: var(--violeta-oscuro);
 }
 
-.menu-filtro .dropdown-item:hover {
-  background-color: #ff913f;
-  color: #0d0010;
-}
-
-.menu-filtro .dropdown-item.active {
-  background-color: transparent;
-  color: #ff913f;
-  font-weight: 500;
-}
-
-/* Cada ficha: el color del borde indica el nivel
-   (naranja = principal, celeste = secundario, rojo = complementario).
-   ayuda IA en esta parte:
-   - cursor: pointer → la manito indica que se puede pasar el mouse.
-   - aspect-ratio: 3 / 4 → la foto y la descripción miden lo mismo (vertical).
-   - object-fit / object-position → la foto llena la caja sin deformarse y deja ver la cara.
-   - overflow-y: auto → si el texto es largo, aparece una barra para leerlo. */
+/* Fichas (también en Actuación > Teatro).
+   El borde indica el nivel: naranja = principal, celeste = secundario, rojo = complementario */
 .ficha {
   cursor: pointer;
   height: 100%;
-  border: 3px solid #ff913f;
-  background-color: #0d0010;
+  border: 3px solid var(--naranja);
+  background-color: var(--violeta-oscuro);
 }
 
-.ficha.secundario {
-  border-color: #00ade3;
-}
+.ficha.secundario { border-color: var(--celeste); }
+.ficha.complementario { border-color: var(--rojo); }
 
-.ficha.complementario {
-  border-color: #d62338;
-}
-
-/* La foto, con los años encima abajo a la izquierda */
-.ficha-foto {
-  position: relative;
-}
+.ficha-foto { position: relative; }
 
 .ficha-foto img {
   width: 100%;
@@ -1456,263 +950,96 @@ ayuda ia cursor: pointer → la manito indica que se puede tocar. */
   display: block;
 }
 
-/* Nombre del personaje sobre la foto, centrado abajo, arriba de los años */
-.ficha-personaje {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  text-align: center;
-  bottom: 1.6rem;
-  margin-bottom: 0;
-  padding: 0.2rem 0.6rem;
-  background-color: rgba(13, 0, 16, 0.85);
-  color: #ffffff;
-  font-family: "Oswald", sans-serif;
-  font-size: 1.1rem;
-  font-weight: 500;
-  text-transform: uppercase;
-}
-
+/* Nombre y años sobre la foto */
+.ficha-personaje,
 .ficha-anio {
   position: absolute;
   left: 0;
   width: 100%;
   text-align: center;
-  bottom: 0;
   margin-bottom: 0;
   padding: 0.2rem 0.6rem;
   background-color: rgba(13, 0, 16, 0.85);
-  color: #fff3d6;
-  font-size: 0.85rem;
+}
+
+.ficha-personaje {
+  bottom: 1.6rem;
+  color: #ffffff;
+  font-family: "Oswald", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.ficha-anio {
+  bottom: 0;
+  color: var(--crema);
+  font-size: 14px;
 }
 
 /* En celular no hay mouse: se ven la foto y, debajo, la descripción */
 .ficha .ficha-foto.oculto,
-.ficha .ficha-descripcion.oculto {
-  display: block;
-}
+.ficha .ficha-descripcion.oculto { display: block; }
 
 .ficha-descripcion {
   overflow-y: auto;
   padding: 1rem;
-  font-size: 0.9rem;
+  font-size: 14px;
 }
 
-.ficha-descripcion p {
-  margin-bottom: 0.6rem;
-}
+.ficha-descripcion p { margin-bottom: 0.6rem; }
 
 .ficha-nombre {
-  font-size: 1.2rem;
+  font-size: 19px;
   color: #ffffff;
 }
 
-/* Etiqueta con el nivel */
 .nivel {
   display: inline-block;
   padding: 0.1rem 0.6rem;
-  font-size: 0.75rem;
+  font-size: 12px;
   font-weight: 500;
   text-transform: uppercase;
-  color: #0d0010;
+  color: var(--violeta-oscuro);
 }
 
-.nivel-principal {
-  background-color: #ff913f;
-}
-
-.nivel-secundario {
-  background-color: #00ade3;
-}
+.nivel-principal { background-color: var(--naranja); }
+.nivel-secundario { background-color: var(--celeste); }
 
 .nivel-complementario {
-  background-color: #d62338;
-  color: #fff3d6;
+  background-color: var(--rojo);
+  color: var(--crema);
 }
 
-/* Cuando JavaScript le agrega "mostrar-texto" a la ficha:
-   se esconde la foto y se ve la descripción*/
-.ficha.mostrar-texto .ficha-foto {
-  display: none;
-}
+/* JS le agrega .mostrar-texto a la ficha: se esconde la foto y se ve la descripción */
+.ficha.mostrar-texto .ficha-foto { display: none; }
+.ficha.mostrar-texto .ficha-descripcion { display: block; }
 
-.ficha.mostrar-texto .ficha-descripcion {
-  display: block;
-}
+/* En Teatro, .oculto funciona también en celular */
+.teatro-fichas .ficha .ficha-foto.oculto,
+.teatro-fichas .ficha .ficha-descripcion.oculto { display: none; }
 
-/* Celular (Mobile First) */
-.carrusel-pinturas {
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  padding: 0.5rem 10%;
-  scrollbar-width: none;
-}
+/* ---------- ACTUACIÓN Y PINTURAS ---------- */
 
-.carrusel-pinturas::-webkit-scrollbar {
-  display: none;
-}
+/* Tarjetas con colores intercalados (rojo, azul, naranja) */
+.row .col .card { border: none; }
 
-.pintura-slide {
-  width: 80%; /* Sin esto, ratio-1x1 queda en 0x0px */
-  scroll-snap-align: center;
-}
-
-/* ---------- TARJETAS CON COLORES INTERCALADOS (Actuación y Pinturas) ---------- */
-.row .col .card {
-  border: none;
-}
-
-/* 1ra, 4ta, 7ma, 10ma, 13ra tarjeta -> ROJO */
 .row .col:nth-child(3n + 1) .card {
-  background-color: #d62338;
-  color: #fff3d6;
+  background-color: var(--rojo);
+  color: var(--crema);
 }
 
-/* 2da, 5ta, 8va, 11ma tarjeta -> AZUL */
 .row .col:nth-child(3n + 2) .card {
-  background-color: #00ade3; /* Si preferís el celeste vibrante del sitio, cambialo por #00ade3 y color: #0d0010 */
-  color: #fff3d6;
+  background-color: var(--celeste);
+  color: var(--crema);
 }
 
-/* 3ra, 6ta, 9na, 12ma tarjeta -> NARANJA */
 .row .col:nth-child(3n + 3) .card {
-  background-color: #ff913f;
-  color: #0d0010;
+  background-color: var(--naranja);
+  color: var(--violeta-oscuro);
 }
 
-/* ---------- PINTURAS: TARJETAS DE INFLUENCIAS INTERACTIVAS ---------- */
-.tarjeta-influencia {
-  cursor: pointer;
-}
-
-.tarjeta-influencia img {
-  transition: transform 0.35s ease;
-}
-
-.overlay-influencia {
-  position: absolute;
-  inset: 0;
-  background-color: rgba(13, 0, 16, 0.85);
-  color: #fff3d6;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.2rem;
-  text-align: center;
-  font-size: 0.95rem;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-
-/* Se activa al pasar el mouse (:hover) o al tocar en celular (.activa) */
-.tarjeta-influencia:hover .overlay-influencia,
-.tarjeta-influencia.activa .overlay-influencia {
-  opacity: 1;
-}
-
-.tarjeta-influencia:hover img,
-.tarjeta-influencia.activa img {
-  transform: scale(1.05);
-}
-/* ---------- PINTURAS: GRILLA PEGADA CON TRANSPARENCIAS INTERCALADAS ---------- */
-.cuadro-influencia {
-  position: relative;
-  overflow: hidden;
-  cursor: pointer;
-}
-
-.cuadro-influencia img {
-  transition: transform 0.4s ease;
-}
-
-/* Capa de color centrada vertical y horizontalmente */
-.cuadro-influencia .capa-color {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center; /* Centra en el medio vertical */
-  align-items: center;     /* Centra horizontalmente */
-  text-align: center;
-  padding: 1.5rem;
-  color: #fff3d6;
-  transition: background-color 0.35s ease;
-}
-
-.cuadro-influencia h4 {
-  font-size: 1.45rem;
-  margin-bottom: 0;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
-  transition: margin-bottom 0.35s ease;
-}
-
-/* Párrafo completamente oculto al inicio */
-.cuadro-influencia .capa-color p.texto-oculto {
-  display: none;
-  font-size: 0.92rem;
-  margin-top: 0.6rem;
-  margin-bottom: 0;
-}
-
-/* --- INTERACCIÓN (Hover en compu y .activa en celular) --- */
-.cuadro-influencia:hover .capa-color p.texto-oculto,
-.cuadro-influencia.activa .capa-color p.texto-oculto {
-  display: block;
-}
-
-.cuadro-influencia:hover img,
-.cuadro-influencia.activa img {
-  transform: scale(1.06);
-}
-/* --- COLORES INTERCALADOS CON MÁS TRANSPARENCIA INICIAL (RGBA) --- */
-/* 1ro, 4to, 7mo -> ROJO (#d62338 al 22% inicial -> 88% al pasar el mouse) */
-.grilla-influencias .col:nth-child(3n + 1) .capa-color {
-  background-color: rgba(214, 35, 56, 0.22);
-}
-.grilla-influencias .col:nth-child(3n + 1) .cuadro-influencia:hover .capa-color,
-.grilla-influencias .col:nth-child(3n + 1) .cuadro-influencia.activa .capa-color {
-  background-color: rgba(214, 35, 56, 0.88);
-}
-
-/* 2do, 5to, 8vo -> AZUL (#245e6a al 22% inicial -> 88% al pasar el mouse) */
-.grilla-influencias .col:nth-child(3n + 2) .capa-color {
-  background-color: rgba(36, 94, 106, 0.22);
-}
-.grilla-influencias .col:nth-child(3n + 2) .cuadro-influencia:hover .capa-color,
-.grilla-influencias .col:nth-child(3n + 2) .cuadro-influencia.activa .capa-color {
-  background-color: rgba(36, 94, 106, 0.88);
-}
-
-/* 3ro, 6to -> NARANJA (#ff913f al 22% inicial -> 90% al pasar el mouse) */
-.grilla-influencias .col:nth-child(3n + 3) .capa-color {
-  background-color: rgba(255, 145, 63, 0.22);
-}
-.grilla-influencias .col:nth-child(3n + 3) .cuadro-influencia:hover .capa-color,
-.grilla-influencias .col:nth-child(3n + 3) .cuadro-influencia.activa .capa-color {
-  background-color: rgba(255, 145, 63, 0.9);
-  color: #0d0010;
-}
-.grilla-influencias .col:nth-child(3n + 3) .cuadro-influencia:hover h3,
-.grilla-influencias .col:nth-child(3n + 3) .cuadro-influencia.activa h3 {
-  text-shadow: none;
-}
-
-.grilla-influencias .capa-color {
-  padding: 0.75rem;
-  overflow-y: auto;
-}
-
-.grilla-influencias .capa-color h3 {
-  font-size: 0.95rem;
-  margin-bottom: 0.35rem;
-}
-
-.grilla-influencias .capa-color p {
-  font-size: 0.75rem;
-  line-height: 1.3;
-}
-
-/* ENCABEZADO DE LAS PÁGINAS PINTURA Y ACTUACIÓN */
+/* Encabezado con foto de fondo */
 .portada-hero-bg {
   background: var(--bg-hero) 68% center / cover no-repeat;
 }
@@ -1721,268 +1048,260 @@ ayuda ia cursor: pointer → la manito indica que se puede tocar. */
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(18,18,18,.75), rgba(18,18,18,.5) 45%, rgba(18,18,18,.9));
+  background: linear-gradient(to bottom, rgba(18, 18, 18, 0.75), rgba(18, 18, 18, 0.5) 45%, rgba(18, 18, 18, 0.9));
 }
 
 .portada-hero-contenido {
-  min-height: 440px;
+  min-height: 27.5rem;
   z-index: 1;
 }
 
-.portada-pintor { --bg-hero: url('../img/pintoR/encabezado.jpg'); }
-.portada-actuacion { --bg-hero: url('../img/actuacion.jpg'); }
-/* Ajuste específico para Pinturas: degradado hacia la izquierda y foto encuadrada a la derecha */
-.portada-pintor .portada-hero-bg {
-  background-position: 72% center;
-}
+.portada-pintor { --bg-hero: url("../img/pintoR/encabezado.jpg"); }
+.portada-actuacion { --bg-hero: url("../img/actuacion.jpg"); }
+
+/* Pinturas: degradado hacia la izquierda y foto encuadrada a la derecha */
+.portada-pintor .portada-hero-bg { background-position: 72% center; }
 
 .portada-pintor .portada-hero-bg::after {
   background: linear-gradient(to right, rgba(18, 18, 18, 0.9) 25%, rgba(18, 18, 18, 0.45) 65%, rgba(18, 18, 18, 0.1) 100%);
 }
 
-/*CREACIÓN DE TIRA DE CINE*/
+/* Carrusel de obras pintadas */
+.carrusel-pinturas {
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 0.5rem 10%;
+  scrollbar-width: none;
+}
+
+.carrusel-pinturas::-webkit-scrollbar { display: none; }
+
+.pintura-slide {
+  width: 80%; /* sin esto, ratio-1x1 queda en 0x0 */
+  scroll-snap-align: center;
+}
+
+/* Grilla de influencias (Pinturas, Actuación y EPs de Álbumes) */
+.cuadro-influencia {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.cuadro-influencia img { transition: transform 0.4s ease; }
+
+.cuadro-influencia:hover img,
+.cuadro-influencia.activa img { transform: scale(1.06); }
+
+.cuadro-influencia .capa-color {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--crema);
+  transition: background-color 0.35s ease;
+}
+
+/* El párrafo está oculto hasta el hover (compu) o .activa (celular) */
+.cuadro-influencia .capa-color p.texto-oculto {
+  display: none;
+  margin-top: 0.6rem;
+  margin-bottom: 0;
+}
+
+.cuadro-influencia:hover .capa-color p.texto-oculto,
+.cuadro-influencia.activa .capa-color p.texto-oculto { display: block; }
+
+.grilla-influencias .capa-color {
+  padding: 0.75rem;
+  overflow-y: auto;
+}
+
+.grilla-influencias .capa-color h3 {
+  font-size: 15px;
+  margin-bottom: 0.35rem;
+  text-shadow: 0 0.125rem 0.375rem rgba(0, 0, 0, 0.9);
+}
+
+.grilla-influencias .capa-color p {
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+/* Colores intercalados: transparentes al inicio, casi opacos con hover/.activa */
+.grilla-influencias .col:nth-child(3n + 1) .capa-color { background-color: rgba(214, 35, 56, 0.22); }
+.grilla-influencias .col:nth-child(3n + 2) .capa-color { background-color: rgba(36, 94, 106, 0.22); }
+.grilla-influencias .col:nth-child(3n + 3) .capa-color { background-color: rgba(255, 145, 63, 0.22); }
+
+.grilla-influencias .col:nth-child(3n + 1) .cuadro-influencia:hover .capa-color,
+.grilla-influencias .col:nth-child(3n + 1) .cuadro-influencia.activa .capa-color { background-color: rgba(214, 35, 56, 0.88); }
+
+.grilla-influencias .col:nth-child(3n + 2) .cuadro-influencia:hover .capa-color,
+.grilla-influencias .col:nth-child(3n + 2) .cuadro-influencia.activa .capa-color { background-color: rgba(36, 94, 106, 0.88); }
+
+.grilla-influencias .col:nth-child(3n + 3) .cuadro-influencia:hover .capa-color,
+.grilla-influencias .col:nth-child(3n + 3) .cuadro-influencia.activa .capa-color {
+  background-color: rgba(255, 145, 63, 0.9);
+  color: var(--violeta-oscuro);
+}
+
+.grilla-influencias .col:nth-child(3n + 3) .cuadro-influencia:hover h3,
+.grilla-influencias .col:nth-child(3n + 3) .cuadro-influencia.activa h3 { text-shadow: none; }
+
+/* Tira de cine */
 .tira-cine-borde {
   width: 100%;
-  height: 26px;
+  height: 1.625rem;
   background-color: #000;
-  /* Dibuja las perforaciones rectangulares separadas de manera uniforme */
   background-image: repeating-linear-gradient(
     to right,
-    transparent 0px,
-    transparent 12px,
-    rgba(255, 255, 255, 0.85) 12px,
-    rgba(255, 255, 255, 0.85) 26px,
-    transparent 26px,
-    transparent 38px
+    transparent 0rem,
+    transparent 0.75rem,
+    rgba(255, 255, 255, 0.85) 0.75rem,
+    rgba(255, 255, 255, 0.85) 1.625rem,
+    transparent 1.625rem,
+    transparent 2.375rem
   );
-  background-size: 100% 14px; /* Alto de cada perforación */
+  background-size: 100% 0.875rem;
   background-repeat: no-repeat;
   background-position: center;
 }
+
 .tira-cine {
   background-color: #080808;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  /* Brillo suave por fuera de toda la tira */
-  box-shadow: 0 0 24px rgba(255, 255, 255, 0.18),
-              0 0 8px rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 1.5rem rgba(255, 255, 255, 0.18), 0 0 0.5rem rgba(255, 255, 255, 0.12);
   transition: box-shadow 0.3s ease;
 }
 
-/* Opcional: que el brillo exterior se intensifique un poco al pasar el mouse por la tira */
 .tira-cine:hover {
-  box-shadow: 0 0 32px rgba(255, 255, 255, 0.28),
-              0 0 12px rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 2rem rgba(255, 255, 255, 0.28), 0 0 0.75rem rgba(255, 255, 255, 0.18);
 }
 
-/* Sección destacada con fondo naranja */
+/* Sección destacada (el fondo es petróleo, no naranja: el nombre quedó de una versión anterior) */
 .seccion-naranja {
-  background-color: #245e6a;
-  color: #fff3d6;
+  background-color: var(--petroleo);
+  color: var(--crema);
 }
 
 .seccion-naranja h2,
-.seccion-naranja p {
-  color: #fff3d6;
-}
+.seccion-naranja p { color: var(--crema); }
 
-/* En la sección Teatro, .oculto funciona también en celular */
-.teatro-fichas .ficha .ficha-foto.oculto,
-.teatro-fichas .ficha .ficha-descripcion.oculto {
-  display: none;
-}
-/*MEDIA QUERIES — siempre al final 
- Mobile first: arriba, celular; acá se agranda con min-width.
-   Las reglas nuevas de cada página se agregan ADENTRO de estos
-   mismos bloques, sin repetirlos*/
-@media (min-width: 768px) { /*Tiene que quedar abajo de todo para una mejor organización, aca se edita todo lo que es diseño para la compu*/
-  .titulo-pagina {
-    font-size: 4.5rem;
-  }
-  /*carrusel de img film*/
-    .poster-item {
-    flex: 0 0 calc(28% - 0.75rem); /* 4 pósters visibles a la vez */
-  }
+/* =========================================================================
+   MEDIA QUERIES — siempre al final. Mobile first: arriba, celular;
+   acá se agranda con min-width.
+   ========================================================================= */
 
-  /* El efecto hover solo se activa en pantallas con mouse */
+/* ---------- Desde 768px (tablet y compu) ---------- */
+@media (min-width: 768px) {
+  .titulo-pagina { font-size: 72px; }
+
+  .hero { height: 38rem; }
+
+  .poster-item { flex: 0 0 calc(28% - 0.75rem); } /* 4 pósters visibles */
+
+  /* El hover solo se activa en pantallas con mouse */
   .poster-item:hover img {
     transform: scale(1.05);
     filter: brightness(0.85);
   }
 
-  /* Biografía: título de la cartelera más grande y texto con ancho máximo para que se lea mejor */
+  /* Alter ego: portada baja, a la altura de los ojos */
+  .cartelera-ojos { padding-bottom: 20%; }
+  .cartelera-ojos img { top: -28%; }
+
   .cartelera-titulo {
-    font-size: 4rem;
-    right: 2rem;
-  }
-
-  /* Alter ego: el título dentro de la portada, del mismo tamaño que en las otras páginas */
-  .filtro-centro {
-    text-align: center;
-  }
-
-  /* Desde 768px la descripción ocupa el lugar de la foto y aparece al pasar el mouse */
-  .ficha .ficha-foto.oculto,
-  .ficha .ficha-descripcion.oculto {
-    display: none;
-  }
-
-  .ficha-descripcion {
-    aspect-ratio: 3 / 4;
-  }
-
-  /* Desde 768px la portada es una franja baja, a la altura de los ojos */
-  .cartelera.cartelera-ojos {
-    padding-bottom: 20%;
-  }
-
-  .cartelera.cartelera-ojos img {
-    top: -28%;
-  }
-
-  .cartelera-ojos .cartelera-titulo {
-    font-size: 4.5rem;
+    font-size: 72px;
     left: 2rem;
-    right: auto;
   }
 
-  /* Biografía: el ancho del texto ahora lo ordena la grilla de Bootstrap */
+  .filtro-centro { text-align: center; }
 
-  /* Biografía: título y fechas que señala el dedo, más grandes */
-  .titulo-senalado {
-    font-size: 4rem;
-  }
+  /* La descripción ocupa el lugar de la foto y aparece al pasar el mouse */
+  .ficha .ficha-foto.oculto,
+  .ficha .ficha-descripcion.oculto { display: none; }
 
-  .fechas-senaladas {
-    font-size: 1.3rem;
-  }
+  .ficha-descripcion { aspect-ratio: 3 / 4; }
 
-  .bajar {
-    font-size: 1rem;
-  }
+  .fechas-senaladas { font-size: 21px; }
 
-  /* CAMBIO línea de tiempo. Desde tablet, foto y texto quedan lado a lado */
-  /* CAMBIO todos los años ocupan el mismo alto, así los espacios son iguales */
+  /* Línea de tiempo: foto y texto lado a lado */
   .evento {
     padding-left: 0;
-    min-height: 14rem;
+    min-height: 11rem;
   }
 
-  .foto-linea {
-    max-width: 6rem;      
-    height: 6rem;
-  }
+  .foto-linea { max-width: 6rem; }
 
-  .texto-linea {
-    padding-left: 2rem;
-  }
+  .texto-linea { padding-left: 2rem; }
 
-  .anio {
-    font-size: 1.8rem;
-  }
+  .anio { font-size: 32px; }
+  .texto-linea h3 { font-size: 20px; }
+  .texto-linea p { font-size: 17px; }
 
-  .texto-linea h3 {
-    font-size: 1.25rem;
-  }
-
-  .texto-linea p {
-    font-size: 1.05rem;
-  }
+  .guitarra .foto-guitarra { max-width: 32.5rem; }
 
   .btn-arriba {
     bottom: 1.5rem;
     right: 1.5rem;
     width: 3rem;
     height: 3rem;
-    font-size: 1.5rem;
-  }
-/*Carrusel de obras pintadas*/
-  .carrusel-pinturas {
-    padding: 0.5rem 15%;
-  }
-  .pintura-slide {
-    width: 70%;
-  }
-.grilla-influencias .capa-color {
-    padding: 1.5rem;
+    font-size: 24px;
   }
 
-.grilla-influencias .capa-color {
-    padding: 1.5rem;
-  }
+  /* Pinturas */
+  .carrusel-pinturas { padding: 0.5rem 15%; }
+  .pintura-slide { width: 70%; }
+
+  .grilla-influencias .capa-color { padding: 1.5rem; }
 
   .grilla-influencias .capa-color h3 {
-    font-size: 1.25rem;
+    font-size: 20px;
     margin-bottom: 0.5rem;
   }
 
   .grilla-influencias .capa-color p {
-    font-size: 0.95rem;
+    font-size: 15px;
     line-height: 1.5;
   }
-  
-/* ENCABEZADO DE LAS PÁGINAS PINTURA Y ACTUACIÓN */
 
-
+  /* Encabezado de Pinturas y Actuación */
   .portada-hero-bg { background-position: center; }
-  .portada-hero-contenido { min-height: 500px; }
+  .portada-hero-contenido { min-height: 31.25rem; }
+
   .portada-hero-bg::after {
-    background: 
-      linear-gradient(to top left, rgba(18,18,18,.92) 15%, transparent 55%),
-      linear-gradient(to bottom right, rgba(18,18,18,.88) 15%, transparent 55%);
+    background:
+      linear-gradient(to top left, rgba(18, 18, 18, 0.92) 15%, transparent 55%),
+      linear-gradient(to bottom right, rgba(18, 18, 18, 0.88) 15%, transparent 55%);
   }
 
-
-
-/* CORRECCIÓN y CAMBIO y — MENÚ HORIZONTAL (media queries).
-   Desde 992px el menú se ve en una fila (navbar-expand-lg en el HTML).
-   Sacamos el espacio de arriba y abajo y achicamos
-   la letra  para que entren los 6 ítems. */
-
-  .barra .navbar-nav {
-    padding-top: 0;
-    padding-bottom: 0;
+  /* Colaboraciones: tarjetas, título y botonera de compu */
+  body.pagina-colaboraciones-full {
+    --card-width: 21.25rem;
+    --card-height: 30.125rem;
   }
 
-  .barra .nav-link {
-    font-size: 0.78rem;
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
+  .colab-titulo-flotante {
+    top: 4.625rem;
+    left: 1.5rem;
   }
 
-  /* En compu la foto del look crece un poco más */
-  .guitarra .foto-guitarra {
-    max-width: 520px;
+  .switch {
+    bottom: 1.25rem;
+    gap: 1rem;
+    padding: 0.625rem 1.375rem;
   }
 
-  /* CAMBIO : fotos de la línea de tiempo un poco más altas */
-  .evento {
-    min-height: 12.5rem;    
+  .switch-button {
+    font-size: 14px;
+    padding: 0.3125rem 0.625rem;
   }
-
-  .hito-foto {
-    height: 16rem;
-  }
-
-  .anio {
-    font-size: 2rem;
-  }
-
-  .barra .nav-link {
-    font-size: 0.95rem;
-  }
-
-  /* CAMBIO : en pantallas grandes las fotos de la línea de tiempo crecen otra vez */
-  .evento {
-    min-height: 11rem;    
-  }
-
-  html {
-    font-size: 16px;
-  }
-}
-
-@media (min-width: 1400px) {
-  html {
-    font-size: 18px;
+    body.pagina-colaboraciones-full {
+    --card-width: 16.25rem;
+    --card-height: 23rem;
   }
 }

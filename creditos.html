@@ -18,20 +18,19 @@
 </head>
 <body>
 
-  <header>
-    <!-- Bootstrap: navbar: barra de navegación · navbar-expand-lg: desde 992px el menú se ve en una fila; en pantallas más chicas se convierte en hamburguesa · navbar-dark: textos e ícono claros, para fondo oscuro -->
-    <nav class="navbar navbar-expand-lg navbar-dark barra">
-      <!-- Bootstrap: container: caja centrada con un ancho máximo según la pantalla -->
+
+  <header class="sticky-top" >
+ 
+    <nav class="navbar navbar-expand-md navbar-dark barra">
       <div class="container">
-        <!-- Bootstrap: navbar-toggler: el botón hamburguesa ☰ · data-bs-toggle / data-bs-target: el JavaScript de Bootstrap abre o cierra el elemento indicado (collapse = desplegable, dropdown = submenú, modal = ventana emergente) · aria-* y role: atributos que Bootstrap pide en sus componentes para los lectores de pantalla (accesibilidad) -->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
                 aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
-          <!-- Bootstrap: navbar-toggler-icon: dibuja las tres rayitas -->
           <span class="navbar-toggler-icon"></span>
         </button>
 
-        <!-- Bootstrap: navbar-brand: el nombre del sitio en la barra · order-lg-last: desde 992px lo manda al final de la fila -->
-        <a class="navbar-brand marca order-lg-last" href="index.html">Bowie</a>
+    <a class="navbar-brand marca order-md-last" href="index.html">
+      <img src="img/logo.png" alt="Logo David Bowie" class="logo-nav">
+    </a>
 
         <!-- Bootstrap: collapse: contenido que empieza oculto y se muestra con un botón · navbar-collapse: la parte del menú que se esconde en el celular -->
         <div class="collapse navbar-collapse" id="menu">

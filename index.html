@@ -19,35 +19,18 @@
 </head>
 <body>
 <!-- CONTENEDOR PRINCIPAL DE PORTADA -->
-  <div class="hero">
-    
-    <!-- Video de fondo -->
-    <video autoplay loop muted playsinline class="video-fondo">
-      <source src="video/david.mp4" type="video/mp4">
-      
-      
-    </video>
 
-    <!-- Capa oscura de sobreposición (para mejorar la lectura del texto) -->
-    <div class="overlay">
-
-    </div>
-    
-
-  <header class="header-portada">
-    
-
-    <nav class="navbar navbar-expand-lg navbar-dark barra">
+<header class="sticky-top">
+    <nav class="navbar navbar-expand-md navbar-dark barra">
       <div class="container">
-        
-        
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
                 aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
           <span class="navbar-toggler-icon"></span>
         </button>
 
-      
-        <a class="navbar-brand marca order-lg-last" href="index.html">Bowie</a>
+        <a class="navbar-brand marca order-md-last" href="index.html">
+          <img src="img/logo.png" alt="Logo David Bowie" class="logo-nav">
+        </a>
 
         <div class="collapse navbar-collapse" id="menu">
          
@@ -83,7 +66,20 @@
     </nav>
   </header>
   
+  <div class="hero">
+    
+    <!-- Video de fondo -->
+    <video autoplay loop muted playsinline class="video-fondo">
+      <source src="video/david.mp4" type="video/mp4">
+      
+      
+    </video>
 
+    <!-- Capa oscura de sobreposición (para mejorar la lectura del texto) -->
+    <div class="overlay">
+
+    </div>
+  
     <div class="contenido-portada">
    <h1 class="titulo-pagina">David Bowie</h1>
    <h2>El Camaleón de la Cultura Pop </h2>
