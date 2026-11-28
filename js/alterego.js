@@ -58,6 +58,11 @@ function mostrarSolo(fichasElegidas, opcionElegida, texto) {
 
   // d) el botón muestra el nombre de la opción elegida
   botonFiltro.innerText = texto;
+
+  // e) avisamos a GSAP (js/libreria.js) que las fichas cambiaron de lugar.
+  //    Sin esto, GSAP sigue esperando que bajes hasta donde estaban antes
+  //    (las complementarias estaban al final) y las deja invisibles (opacity 0).
+  ScrollTrigger.refresh();
 }
 
 // Cada opción llama a la función con sus fichas
