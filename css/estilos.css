@@ -1784,6 +1784,12 @@ ayuda ia cursor: pointer → la manito indica que se puede tocar. */
 .seccion-naranja p {
   color: #fff3d6;
 }
+
+/* En la sección Teatro, .oculto funciona también en celular */
+.teatro-fichas .ficha .ficha-foto.oculto,
+.teatro-fichas .ficha .ficha-descripcion.oculto {
+  display: none;
+}
 /*MEDIA QUERIES — siempre al final 
  Mobile first: arriba, celular; acá se agranda con min-width.
    Las reglas nuevas de cada página se agregan ADENTRO de estos
@@ -1925,13 +1931,13 @@ ayuda ia cursor: pointer → la manito indica que se puede tocar. */
       linear-gradient(to bottom right, rgba(18,18,18,.88) 15%, transparent 55%);
   }
 
- }
+
 
 /* CORRECCIÓN y CAMBIO y — MENÚ HORIZONTAL (media queries).
    Desde 992px el menú se ve en una fila (navbar-expand-lg en el HTML).
    Sacamos el espacio de arriba y abajo y achicamos
    la letra  para que entren los 6 ítems. */
-@media (min-width: 992px) {
+
   .barra .navbar-nav {
     padding-top: 0;
     padding-bottom: 0;
@@ -1960,10 +1966,7 @@ ayuda ia cursor: pointer → la manito indica que se puede tocar. */
   .anio {
     font-size: 2rem;
   }
-}
 
-/* CAMBIO — En pantallas grandes (desde 1200px) la letra del menú vuelve a su tamaño */
-@media (min-width: 1200px) {
   .barra .nav-link {
     font-size: 0.95rem;
   }
@@ -1972,14 +1975,7 @@ ayuda ia cursor: pointer → la manito indica que se puede tocar. */
   .evento {
     min-height: 11rem;    
   }
-}
 
-/* ---------- LETRA MÁS GRANDE EN PANTALLAS GRANDES (todo el sitio) ----------
-   Casi todos los tamaños del sitio están en "rem", que se calcula sobre el
-   tamaño de letra del html (16px por defecto). Si subimos ese tamaño en
-   pantallas grandes, crece en proporción TODA la letra (menú, títulos, textos)
-   en todas las páginas por igual. En celular queda en 16px. */
-@media (min-width: 992px) {
   html {
     font-size: 16px;
   }
