@@ -1,3 +1,5 @@
+
+
 /* ---------- VARIABLES (paleta del sitio) ---------- */
 :root {
   --naranja: #ff913f;
@@ -30,7 +32,20 @@ h1, h2, h3 {
   font-weight: 400;
   letter-spacing: 2px;
 }
+h2 {
+  font-size: 42px; /* Sube de 36px a 42px en celular */
+}
 
+h3 {
+  font-size: 32px; /* Sube de 26px a 32px en celular */
+}
+p {
+  font-size: 17px; /* Sube apenas desde los 16px por defecto */
+  line-height: 1.6; /* Mejora un poco el aire entre renglones */
+}
+.titulo-naranja {
+  color: var(--naranja);
+}
 /* Enlaces: orden link, visited, hover, active */
 a:link,
 a:visited { color: var(--celeste); }
@@ -1057,13 +1072,22 @@ body.pagina-colaboraciones-full .carousel-item:hover .card__label { opacity: 1; 
 }
 
 .portada-pintor { --bg-hero: url("../img/pintor/encabezado.jpg"); }
-.portada-actuacion { --bg-hero: url("../img/actuacion.jpg"); }
+.portada-actuacion { --bg-hero: url("../img/biografia.jpg"); }
 
 /* Pinturas: degradado hacia la izquierda y foto encuadrada a la derecha */
-.portada-pintor .portada-hero-bg { background-position: 72% center; }
+.portada-pintor .portada-hero-bg  { background-position: 72% center; }
 
-.portada-pintor .portada-hero-bg::after {
+.portada-pintor  .portada-hero-bg::after {
   background: linear-gradient(to right, rgba(18, 18, 18, 0.9) 25%, rgba(18, 18, 18, 0.45) 65%, rgba(18, 18, 18, 0.1) 100%);
+}
+/* Degradado radial centrado específico para Actuación */
+.portada-actuacion .portada-hero-bg::after {
+  background: radial-gradient(
+    circle,
+    rgba(12, 12, 12, 0.88) 15%,
+    rgba(12, 12, 12, 0.65) 25%,
+    rgba(12, 12, 12, 0.35) 50%
+  );
 }
 
 /* Carrusel de obras pintadas */
@@ -1182,14 +1206,11 @@ body.pagina-colaboraciones-full .carousel-item:hover .card__label { opacity: 1; 
   box-shadow: 0 0 2rem rgba(255, 255, 255, 0.28), 0 0 0.75rem rgba(255, 255, 255, 0.18);
 }
 
-/* Sección destacada (el fondo es petróleo, no naranja: el nombre quedó de una versión anterior) */
-.seccion-naranja {
-  background-color: var(--petroleo);
+.tarjeta-petroleo {
+  background-color: rgba(36, 94, 106, 0.28); /* Azul petróleo (#245e6a) al 28 % */
   color: var(--crema);
+  border: 1px solid rgba(36, 94, 106, 0.65); /* Borde petróleo sutil */
 }
-
-.seccion-naranja h2,
-.seccion-naranja p { color: var(--crema); }
 
 /* =========================================================================
    MEDIA QUERIES — siempre al final. Mobile first: arriba, celular;
@@ -1198,6 +1219,9 @@ body.pagina-colaboraciones-full .carousel-item:hover .card__label { opacity: 1; 
 
 /* ---------- Desde 768px (tablet y compu) ---------- */
 @media (min-width: 768px) {
+  h2 { font-size: 58px; }
+  h3 { font-size: 40px; }
+  p { font-size: 19px; }
   .titulo-pagina { font-size: 72px; }
 
   .hero { height: 38rem; }
