@@ -1056,7 +1056,7 @@ body.pagina-colaboraciones-full .carousel-item:hover .card__label { opacity: 1; 
   z-index: 1;
 }
 
-.portada-pintor { --bg-hero: url("../img/pintoR/encabezado.jpg"); }
+.portada-pintor { --bg-hero: url("../img/pintor/encabezado.jpg"); }
 .portada-actuacion { --bg-hero: url("../img/actuacion.jpg"); }
 
 /* Pinturas: degradado hacia la izquierda y foto encuadrada a la derecha */
