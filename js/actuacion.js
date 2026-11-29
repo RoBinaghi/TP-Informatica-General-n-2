@@ -61,7 +61,15 @@ posters.forEach((poster, index) => {
     panel.classList.remove('d-none');
   });
 });
+// 5. Cerrar el panel de detalle y frenar el video
+const btnCerrarDetalle = document.getElementById('btnCerrarDetalle');
 
+if (btnCerrarDetalle) {
+  btnCerrarDetalle.addEventListener('click', () => {
+    panel.classList.add('d-none');
+    document.getElementById('detalleVideo').src = "";
+  });
+}
  /*Boton ver mas*/
  
 // 1\. Botón Ver más / Ver menos (usando una variable de estado o comparando el texto) 
@@ -90,7 +98,7 @@ fichasTeatro.forEach((ficha) => {
   const descripcion = ficha.querySelector('.ficha-descripcion'); 
 
   if (foto && descripcion) {
-    // 🖥️ COMPUTADORA (Pantallas de 768px o más)
+    // COMPUTADORA (Pantallas de 768px o más)
     ficha.addEventListener('mouseover', () => { 
       if (window.innerWidth >= 768) {
         foto.classList.add('oculto'); 
@@ -105,7 +113,7 @@ fichasTeatro.forEach((ficha) => {
       }
     }); 
 
-    // 📱 CELULAR (Pantallas de menos de 768px)
+    // CELULAR (Pantallas de menos de 768px)
     ficha.addEventListener('click', () => { 
       if (window.innerWidth < 768) {
         foto.classList.toggle('oculto'); 
