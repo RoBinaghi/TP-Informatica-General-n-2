@@ -1,5 +1,5 @@
-/*// 1. Captura de elementos del DOM
-const carrusel = document.getElementById('carruselPosters'); // <-- Faltaba esta línea
+// 1. Captura de elementos del DOM
+const carrusel = document.getElementById('carruselPosters'); 
 const btnPrev = document.getElementById('btnPrev');
 const btnNext = document.getElementById('btnNext');
 const posters = document.querySelectorAll('.poster-item');
@@ -39,14 +39,14 @@ const postersData = [
   }
 ];
 
-*/
+
 // 3. Mover carrusel con las flechas izquierda y derecha
 btnNext.addEventListener('click', () => {
    carrusel.scrollLeft += 200; // Avanza 200px a la derecha 
    }); 
 btnPrev.addEventListener('click', () =>{ carrusel.scrollLeft -= 200; // Retrocede 200px a la izquierda 
 });
-/*
+
 // 4. Iteración y eventos al hacer clic en cada póster
 posters.forEach((poster, index) => {
   poster.addEventListener('click', () => {
@@ -62,7 +62,7 @@ posters.forEach((poster, index) => {
   });
 });
 // 5. Cerrar el panel de detalle y frenar el video
-const btnCerrarDetalle = document.getElementById('btnCerrarDetalle');*/
+const btnCerrarDetalle = document.getElementById('btnCerrarDetalle');
 
 if (btnCerrarDetalle) {
   btnCerrarDetalle.addEventListener('click', () => {

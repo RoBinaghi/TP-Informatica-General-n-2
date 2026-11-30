@@ -1049,7 +1049,7 @@ body.pagina-colaboraciones-full .carousel-item:hover .card__label { opacity: 1; 
 
 .row .col:nth-child(3n + 3) .card {
   background-color: var(--naranja);
-  color: var(--violeta-oscuro);
+  color: var(--crema);
 }
 
 /* Encabezado con foto de fondo */
