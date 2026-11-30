@@ -1312,7 +1312,7 @@ body.pagina-colaboraciones-full .carousel-item:hover .card__label { opacity: 1; 
   }
 
   /* Colaboraciones: tarjetas, título y botonera de compu */
-  body.pagina-colaboraciones-full {
+  .body.pagina-colaboraciones-full {
     --card-width: 21.25rem;
     --card-height: 30.125rem;
   }
