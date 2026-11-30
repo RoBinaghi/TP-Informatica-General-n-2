@@ -1323,7 +1323,7 @@ body.pagina-colaboraciones-full .carousel-item:hover .card__label { opacity: 1; 
   }
  
     /* Baja el círculo para que no toque el encabezado */
-  colab-escenario-full .carousel-container {
+  .colab-escenario-full .carousel-container {
     transform: translateY(4.5rem);
   }
 
