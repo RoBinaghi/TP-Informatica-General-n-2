@@ -541,7 +541,7 @@ body.pagina-colaboraciones-full {
 }
 
 .colab-escenario-full .carousel-container {
-  transform: translateY(2.5rem); /* Desplaza la rueda levemente hacia abajo para dejar aire */
+  transform: translateY(4.5rem); /* Desplaza la rueda levemente hacia abajo para dejar aire */
 }
 
 body.pagina-colaboraciones-full .carousel-container {
@@ -1318,26 +1318,8 @@ body.pagina-colaboraciones-full .carousel-item:hover .card__label { opacity: 1; 
   }
 
   .colab-titulo-flotante {
-    top: 3.8rem;
-    left: 0.75rem;
-    right: 0.75rem;
-    max-width: none;
-    text-align: center;
-  }
-
-  .colab-titulo-flotante .titulo-pagina {
-    font-size: 1.5rem;
-    margin-bottom: 0.15rem;
-  }
-
-  .colab-titulo-flotante p {
-    font-size: 0.8rem;
-    line-height: 1.2;
-  }
-
-  .colab-escenario-full .carousel-container {
-    transform: translateY(3.2rem); /* Baja un poco más el círculo en vertical */
-  }
+    top: 4.6rem;
+    right: 1.5rem;
 
 
   .switch {
