@@ -10,7 +10,7 @@
 }
 
 /* ---------- BASE ---------- */
-/* html con 100% de alto: así body puede usar % en vez de vh */
+
 html { height: 100%; }
 
 body {
@@ -527,11 +527,21 @@ body.pagina-colaboraciones-full {
 
 .colab-titulo-flotante {
   position: fixed;
-  top: 4rem;
-  left: 1rem;
+  top: 4.5rem;
+  left: 1.5rem;
+  max-width: 22rem; /* Evita que el texto invada el centro superior donde gira el círculo */
   z-index: 900;
   pointer-events: none;
   text-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.85);
+}
+
+.colab-titulo-flotante .titulo-pagina {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  margin-bottom: 0.25rem;
+}
+
+.colab-escenario-full .carousel-container {
+  transform: translateY(2.5rem); /* Desplaza la rueda levemente hacia abajo para dejar aire */
 }
 
 body.pagina-colaboraciones-full .carousel-container {

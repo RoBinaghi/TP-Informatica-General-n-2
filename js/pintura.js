@@ -21,7 +21,6 @@ visor.addEventListener('click', function () {
 const carrusel = document.querySelector("#carruselPinturas");
  const btnPrev = document.querySelector("#btnPrev"); 
  const btnNext = document.querySelector("#btnNext"); 
- const tarjetas = document.querySelectorAll(".tarjeta-obra");
 
  // 3\. Controles del carrusel  
   if (carrusel && btnPrev && btnNext) 
