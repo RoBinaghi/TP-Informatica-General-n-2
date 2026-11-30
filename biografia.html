@@ -19,19 +19,18 @@
 <body>
 
   <header>
-    <!-- Bootstrap: navbar: barra de navegación · navbar-expand-lg: desde 992px el menú se ve en una fila; en pantallas más chicas se convierte en hamburguesa · navbar-dark: textos e ícono claros, para fondo oscuro -->
-    <nav class="navbar navbar-expand-lg navbar-dark barra">
-      <!-- Bootstrap: container: caja centrada con un ancho máximo según la pantalla -->
+  <header class="sticky-top" >
+ 
+    <nav class="navbar navbar-expand-md navbar-dark barra">
       <div class="container">
-        <!-- Bootstrap: navbar-toggler: el botón hamburguesa ☰ · data-bs-toggle / data-bs-target: el JavaScript de Bootstrap abre o cierra el elemento indicado (collapse = desplegable, dropdown = submenú, modal = ventana emergente) · aria-* y role: atributos que Bootstrap pide en sus componentes para los lectores de pantalla (accesibilidad) -->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
                 aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
-          <!-- Bootstrap: navbar-toggler-icon: dibuja las tres rayitas -->
           <span class="navbar-toggler-icon"></span>
         </button>
 
-        <!-- Bootstrap: navbar-brand: el nombre del sitio en la barra · order-lg-last: desde 992px lo manda al final de la fila, a la derecha -->
-        <a class="navbar-brand marca order-lg-last" href="index.html">Bowie</a>
+<a class="navbar-brand marca order-md-last" href="index.html">
+  <img src="img/logo.png" alt="Logo David Bowie" class="logo-nav">
+</a>
 
         <!-- Bootstrap: collapse: contenido que empieza oculto y se muestra con un botón · navbar-collapse: la parte del menú que se esconde en el celular -->
         <div class="collapse navbar-collapse" id="menu">
@@ -77,7 +76,7 @@
     <h1 class="titulo-pagina" id="inicio">Biografía</h1>
 
     <!-- Bootstrap: row: fila de la grilla de 12 columnas -->
-    <section class="row align-items-end encabezado-bio">
+    <div class="row align-items-end encabezado-bio">
 
       <!-- Bootstrap: col-N / col-md-N / col-lg-N: cuántas de las 12 columnas ocupa (md desde 768px, lg desde 992px) -->
       <div class="col-12 col-md-5">
@@ -92,7 +91,7 @@
         </div>
       </div> -->
 
-    </section>
+    </div>
 
     <section class="texto-bio">
       <h2 class="titulo-seccion">El camaleón del rock</h2>
@@ -410,13 +409,7 @@
 
     </section>
 
-    <section class="fuentes">
-      <p>Fuentes: investigación del grupo a partir del documental de YouTube y del sitio oficial davidbowie.com.</p>
-      <p>Fotos:<br>
-        <em>Bowie by Mick Rock</em>: muestra dedicada a su histórico trabajo como fotógrafo oficial de David Bowie. Muestra 2018, La Rural.<br>
-        La última sesión de fotos de David Bowie: fotógrafo personal, Jimmy King. Instagram de Iman Bowie.<br>
-        Portada de Ziggy Stardust: fotografía de Brian Ward (1972).</p>
-    </section>
+   
 
   </main>
 
@@ -430,7 +423,7 @@
 
   <!-- Bootstrap: position-fixed: queda fijo en la pantalla aunque se haga scroll (top-0 / start-0 / bottom-0 / end-0: pegado arriba, a la izquierda, abajo o a la derecha) -->
   <div class="visor oculto position-fixed top-0 start-0">
-    <img class="visor-foto" src="" alt="">
+   <img class="visor-foto" src="img/biografia/peque_o1950.jpg" alt="David Jones de chico, alrededor de 1950">
     <p class="visor-texto"></p>
     <p class="visor-cerrar">Tocá en cualquier parte para cerrar ✕</p>
   </div>

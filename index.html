@@ -19,35 +19,18 @@
 </head>
 <body>
 <!-- CONTENEDOR PRINCIPAL DE PORTADA -->
-  <div class="hero">
-    
-    <!-- Video de fondo -->
-    <video autoplay loop muted playsinline class="video-fondo">
-      <source src="video/david.mp4" type="video/mp4">
-      
-      
-    </video>
 
-    <!-- Capa oscura de sobreposición (para mejorar la lectura del texto) -->
-    <div class="overlay">
-
-    </div>
-    
-
-  <header class="header-portada">
-    
-
-    <nav class="navbar navbar-expand-lg navbar-dark barra">
+<header class="sticky-top">
+    <nav class="navbar navbar-expand-md navbar-dark barra">
       <div class="container">
-        
-        
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
                 aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
           <span class="navbar-toggler-icon"></span>
         </button>
 
-      
-        <a class="navbar-brand marca order-lg-last" href="index.html">Bowie</a>
+        <a class="navbar-brand marca order-md-last" href="index.html">
+          <img src="img/logo.png" alt="Logo David Bowie" class="logo-nav">
+        </a>
 
         <div class="collapse navbar-collapse" id="menu">
          
@@ -83,7 +66,20 @@
     </nav>
   </header>
   
+  <div class="hero">
+    
+    <!-- Video de fondo -->
+    <video autoplay loop muted playsinline class="video-fondo">
+      <source src="video/david.mp4" type="video/mp4">
+      
+      
+    </video>
 
+    <!-- Capa oscura de sobreposición (para mejorar la lectura del texto) -->
+    <div class="overlay">
+
+    </div>
+  
     <div class="contenido-portada">
    <h1 class="titulo-pagina">David Bowie</h1>
    <h2>El Camaleón de la Cultura Pop </h2>
@@ -94,11 +90,13 @@
   <main class="container">
 
  
-    <p class="intro text-center" >David Bowie (1947–2016) no fue solo un músico; fue una fuerza artística multidisciplinaria que redefinió los límites del rock, la moda, la actuación y la tecnología. 
-      A lo largo de más de cinco décadas de carrera, su constante capacidad de metamorfosis lo convirtió en uno de los creadores más influyentes e innovadores de la historia contemporánea. </p>
+    <p class="intro text-center" >Desde los escenarios hasta la pantalla grande y las campañas de las marcas más prestigiosas,
+       utilizó su propio cuerpo y su estética como un lienzo vivo para explorar los límites de la identidad. Con una valentía magnética, 
+       convirtió su sexualidad y su fluidez en un manifiesto de libertad, abriendo caminos donde antes solo había prejuicios. 
+       Su existencia entera fue una búsqueda incansable y visceral de expresión artística; un impulso creador tan puro e inagotable que lo acompañó, 
+       intacto y transformador, hasta el último suspiro de su vida. </p>
 
     
-    <section class="">
    <div class="my-5">
   <!-- row-cols-md-3 muestra 3 por fila en pantallas medianas/grandes y baja automáticamente las siguientes -->
   <div class="row row-cols-1 row-cols-md-3 g-4">
@@ -188,7 +186,7 @@
     </div>
     
   </div>
-    </section>
+    </div>
   </main>
 
   <!-- PIE DE PÁGINA ( footer y address) -->

@@ -1,7 +1,21 @@
-//Galeria de obras que pinto
-// 1\. Datos de las obras en un Array de Objetos 
-const obrasData = [ { titulo: "Obra 1", img: "img/pintura1.jpg", descripcion: "Descripción de la obra 1" }, 
-  { titulo: "Obra 2", img: "img/pintura2.jpg", descripcion: "Descripción de la obra 2" } ]; 
+let fotosLinea = document.querySelectorAll('.foto-pintura');
+let visor = document.querySelector('.visor');
+let visorFoto = document.querySelector('.visor-foto');
+let visorTexto = document.querySelector('.visor-texto');
+
+for (let i = 0; i < fotosLinea.length; i++) {
+  fotosLinea[i].addEventListener('click', function () {
+    // "this" es la foto que se tocó: copio su imagen y su texto alternativo
+    visorFoto.src = this.src;
+    visorFoto.alt = this.alt;
+    visorTexto.innerText = this.alt;
+    visor.classList.remove('oculto');
+  });
+}
+
+visor.addEventListener('click', function () {
+  visor.classList.add('oculto');
+});
 
   // 2\. Captura de elementos 
 const carrusel = document.querySelector("#carruselPinturas");
@@ -16,35 +30,3 @@ const carrusel = document.querySelector("#carruselPinturas");
       btnPrev.addEventListener("click", () =>
          { carrusel.scrollLeft -= 300; }); } 
 
- // 4\. Actualización del modal al hacer clic en cada tarjeta  
-    
- tarjetas.forEach((tarjeta, index) =>  { 
-  tarjeta.addEventListener("click", () =>{ 
-        const modalImg = document.querySelector("#modalImagenAmpliada"); 
-        const modalTitulo = document.querySelector("#modalGaleriaTitulo"); 
-        const modalDescripcion = document.querySelector("#modalGaleriaDescripcion"); 
-        if (modalImg) { 
-          modalImg.src = obrasData[index].img; 
-          modalImg.alt = obrasData[index].titulo; } 
-        if (modalTitulo) { 
-            modalTitulo.textContent = obrasData[index].titulo; } 
-            if (modalDescripcion) { 
-              modalDescripcion.textContent = obrasData[index].descripcion; } 
-            }); 
-          });
-
-          // Activar / desactivar texto en las tarjetas de influencias al hacer clic 
-
-// Capturamos el grupo de tarjetas
- const tarjetasInfluencia = document.querySelectorAll('.tarjeta-influencia');
-// Recorremos cada tarjeta 
- tarjetasInfluencia.forEach((tarjeta)=>{ 
-  tarjeta.addEventListener('click', () => { 
-// 1\. Cerramos las demás tarjetas quitando la clase 
- tarjetasInfluencia.forEach((t) =>{ 
-  if (t !== tarjeta) { 
-    t.classList.remove('activa'); } 
-  }); 
-  // 2\. Alternamos la clase activa usando classList.toggle 
-tarjeta.classList.toggle('activa'); }); 
-});

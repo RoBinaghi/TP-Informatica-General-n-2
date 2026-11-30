@@ -18,20 +18,19 @@
 </head>
 <body>
 
-  <header>
-    <!-- Bootstrap: navbar: barra de navegación · navbar-expand-lg: desde 992px el menú se ve en una fila; en pantallas más chicas se convierte en hamburguesa · navbar-dark: textos e ícono claros, para fondo oscuro -->
-    <nav class="navbar navbar-expand-lg navbar-dark barra">
-      <!-- Bootstrap: container: caja centrada con un ancho máximo según la pantalla -->
+
+  <header class="sticky-top" >
+ 
+    <nav class="navbar navbar-expand-md navbar-dark barra">
       <div class="container">
-        <!-- Bootstrap: navbar-toggler: el botón hamburguesa ☰ · data-bs-toggle / data-bs-target: el JavaScript de Bootstrap abre o cierra el elemento indicado (collapse = desplegable, dropdown = submenú, modal = ventana emergente) · aria-* y role: atributos que Bootstrap pide en sus componentes para los lectores de pantalla (accesibilidad) -->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
                 aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
-          <!-- Bootstrap: navbar-toggler-icon: dibuja las tres rayitas -->
           <span class="navbar-toggler-icon"></span>
         </button>
 
-        <!-- Bootstrap: navbar-brand: el nombre del sitio en la barra · order-lg-last: desde 992px lo manda al final de la fila -->
-        <a class="navbar-brand marca order-lg-last" href="index.html">Bowie</a>
+    <a class="navbar-brand marca order-md-last" href="index.html">
+      <img src="img/logo.png" alt="Logo David Bowie" class="logo-nav">
+    </a>
 
         <!-- Bootstrap: collapse: contenido que empieza oculto y se muestra con un botón · navbar-collapse: la parte del menú que se esconde en el celular -->
         <div class="collapse navbar-collapse" id="menu">
@@ -80,15 +79,15 @@
     <p class="intro">Trabajo Práctico 2 · Informática General 2026 · Universidad Nacional de las Artes.</p>
 
       <!-- Bootstrap: row: fila de la grilla de 12 columnas · row-cols-N / row-cols-md-N / row-cols-lg-N: cuántas columnas entran por fila según el tamaño de pantalla · g-N: espacio entre las columnas de la grilla · m = margin, p = padding; t/b/s/e/x/y = arriba/abajo/izquierda/derecha/horizontal/vertical; el número (0 a 5) es el tamaño -->
-      <section class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+      <div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
         <!-- Bootstrap: col: columna que se reparte el ancho de la fila -->
         <div class="col">
           <article class="bloque bloque-verde">
             <h2 class="titulo-seccion color-verde">Integrantes</h2>
             <ul>
-              <li>Rocio</li>
-              <li>Micaela</li>
-              <li>Marcela</li>
+              <li>Rocio Binaghi</li>
+              <li>Micaela Rojas</li>
+              <li>Marcela Toledo</li>
             </ul>
           </article>
         </div>
@@ -103,13 +102,15 @@
           <article class="bloque">
             <h2 class="titulo-seccion color-naranja">Tecnologías</h2>
             <ul>
-              <li>HTML, CSS y JavaScript</li>
-              <li>Bootstrap 5 (framework CSS)</li>
-              <li>Google Fonts: Jost y Fredoka</li>
+          <li>HTML, CSS y JavaScript</li>
+          <li>Bootstrap 5.3 (framework CSS)</li>
+          <li>GSAP 3.12 con ScrollTrigger y Draggable (librería JavaScript)</li>
+          <li>API de MusicBrainz (listas de temas de los álbumes)</li>
+          <li>Google Fonts: Anton SC, Oswald y Roboto</li>
             </ul>
           </article>
         </div>
-      </section>
+      </div>
 
       <section>
         <h2 class="titulo-seccion color-rosa">Fuentes</h2>
@@ -119,14 +120,14 @@
           <li><strong>Prensa:</strong> Rolling Stone en Español, "A 10 años de su muerte, David Bowie se hace viral gracias al final de Stranger Things".</li>
           <li><strong>Fotos:</strong> <em>Bowie by Mick Rock</em>, muestra dedicada a su trabajo como fotógrafo oficial de David Bowie (La Rural, 2018); la última sesión de fotos de Bowie, del fotógrafo Jimmy King; Instagram de Iman Bowie.</li>
           <li><strong>Fotógrafos de la línea de tiempo:</strong> Brian Ward (portada de Ziggy Stardust, 1972); Masayoshi Sukita (traje de Kansai Yamamoto, 1973).</li>
-          <li><strong>Diseño:</strong> propuesta visual del grupo, realizada en Adobe Illustrator.</li>
-          <li><strong>Uso de inteligencia artificial:</strong> consultamos a Claude (IA de Anthropic) para resolver dudas de código que no vimos en clase, como las clases de Bootstrap del menú y de la grilla. Todo lo revisamos y lo probamos nosotras.</li>
+          <li><strong>Diseño:</strong> propuesta visual del grupo, realizada en Adobe Illustrator y Figma</li>
+          <li><strong>Uso de inteligencia artificial:</strong> consultamos a Claude (IA de Anthropic) y Geminis para resolver dudas de código que no vimos en clase, como las clases de Bootstrap del menú y de la grilla. Todo lo revisamos y lo probamos nosotras.</li>
         </ul>
       </section>
   </main>
 
   <footer class="pie">
-    <p>Rocio - Micaela - Marcela</p>
+    <p>Rocio Binaghi - Micaela - Marcela</p>
     <p>IG2026 - Cátedra: Valeria Drelichman | Pedro Paleo | Leonardo Nadel | Norma Morales</p>
     <p>TP2 - UNA Multimedia - Informática General - Turno Noche</p>
     <address class="mb-0"><a href="creditos.html">Créditos</a> · <a href="contacto.html">Contacto</a></address>

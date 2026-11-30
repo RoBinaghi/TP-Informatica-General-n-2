@@ -20,48 +20,23 @@
 </head>
 <body>
 
-  <!-- =====================================================================
-       MENÚ — organizado según el MAPA DE NAVEGACIÓN
-         Inicio
-         Trayectoria e identidad ▾     → Biografía, Alter ego
-         Producción musical ▾          → Álbumes, Colaboraciones
-         Otras disciplinas artísticas ▾ → Actuación, Pinturas
-         Contacto · Créditos
-       El menú va dentro de <header> y <nav> y es una lista ul > li > a.
-       ===================================================================== -->
-  <header>
-    <!-- CAMBIO 1 — HORIZONTAL QUE SE VUELVE HAMBURGUESA
-         La clase "navbar-expand-lg" de Bootstrap. Para saber
-         qué clase usar le pedimos ayuda a una IA (Claude) y lo verificamos en
-         getbootstrap.com (Components > Navbar > "Responsive behaviors").
-         Qué hace: desde 992px (compu) el menú se ve HORIZONTAL, en una fila;
-         por debajo de 992px (tablet y celular) se transforma en HAMBURGUESA ☰.
-         Es la misma idea de las media queries, pero ya resuelta
-         por Bootstrap. Lo probamos achicando la ventana del navegador. -->
-    <nav class="navbar navbar-expand-lg navbar-dark barra">
+
+  <header class="sticky-top" >
+ 
+    <nav class="navbar navbar-expand-md navbar-dark barra">
       <div class="container">
-        <!-- Botón ☰ (Bootstrap): solo se ve por debajo de 992px.
-             data-bs-target="#menu" indica qué se abre: el div con id="menu" -->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
                 aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
           <span class="navbar-toggler-icon"></span>
         </button>
 
-        <!-- CAMBIO 2 — "BOWIE" A LA DERECHA
-             Va después del botón ☰, así en celular queda a la derecha.
-             "order-lg-last" (Bootstrap, consultado con Claude):
-             desde 992px lo manda al final de la fila, a la derecha del menú. -->
-        <a class="navbar-brand marca order-lg-last" href="index.html">Bowie</a>
+    <a class="navbar-brand marca order-md-last" href="index.html">
+      <img src="img/logo.png" alt="Logo David Bowie" class="logo-nav">
+    </a>
+
 
         <div class="collapse navbar-collapse" id="menu">
-          <!-- CAMBIO 3 — "me-auto" (Bootstrap, consultado con Claude):
-               le da al menú todo el margen libre de su derecha y así empuja "Bowie" al borde.
-               CAMBIO 4 — SUBMENÚS DEL MAPA: las 3 secciones son submenús.
-               El componente "dropdown" de Bootstrap (consultado con
-               Claude y verificado en getbootstrap.com > Components > Dropdowns): el JS de
-               Bootstrap abre la lista cuando se toca un enlace con data-bs-toggle="dropdown".
-               Se sacaron Música, Más allá de la música, Teatro y Audiovisual,
-               que ya no están en el mapa. -->
+     
           <ul class="navbar-nav me-auto">
             <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
             <li class="nav-item dropdown">
@@ -94,7 +69,6 @@
   </header>
 
   <main class="container">
-
     <!-- PORTADA: una franja baja de la foto, a la altura de los ojos.
          La caja recorta la foto (overflow: hidden) y la foto se sube con top negativo. -->
     <section class="cartelera cartelera-ojos" id="portada">
@@ -138,7 +112,7 @@
            - la descripción (empieza con la clase "oculto")
          Al pasar el mouse, js/alterego.js esconde la foto y muestra la descripción;
          con un clic (o al sacar el mouse) vuelve la foto. -->
-    <section class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
 
         <div class="col ficha-col principal">
           <article class="ficha principal">
@@ -271,7 +245,7 @@
               <h2 class="ficha-nombre">The Mod "David Jones"</h2>
               <p class="nivel nivel-complementario">Complementario</p>
               <p>Importancia: la incubadora antes de la invención del seudónimo "Bowie".</p>
-              <p>Perfil: su primera estética de joven londinense impecable, enfocado en el R&amp;B británico y la subcultura mod.</p>
+              <p>Perfil: su primera estética de joven londinense impecable, enfocado en el Rock británico y la subcultura mod.</p>
             </div>
           </article>
         </div>
@@ -321,7 +295,7 @@
           </article>
         </div>
 
-    </section>
+    </div>
   </main>
 
   <!-- PIE DE PÁGINA ( footer y address) -->

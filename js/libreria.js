@@ -1,9 +1,10 @@
 gsap.registerPlugin(ScrollTrigger);
 
-// 1. APARICIÓN SUAVE CADA VEZ QUE BAJÁS EL SCROLL
-gsap.utils.toArray(
-  ".titulo-pagina, .cartelera-titulo, main > section > h2, .ficha-col, .tarjeta-interactiva, .cuadro-influencia, .col:not(.collapse) > .card, .evento, .img-bowie-scroll"
-).forEach((el) => {
+// Anima todos los bloques principales dentro de <main> (portadas, secciones, artículos y grillas)
+gsap.utils.toArray("main > *, main section > *").forEach((el) => {
+  // Ignora elementos ocultos de Bootstrap (como modales o paneles cerrados con d-none)
+  if (el.classList.contains("modal") || el.classList.contains("d-none")) return;
+
   gsap.fromTo(
     el,
     { opacity: 0, y: 30 },
@@ -21,4 +22,3 @@ gsap.utils.toArray(
     }
   );
 });
-

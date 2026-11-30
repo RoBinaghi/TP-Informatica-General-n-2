@@ -1,5 +1,5 @@
 // 1. Captura de elementos del DOM
-const carrusel = document.getElementById('carruselPosters'); // <-- Faltaba esta línea
+const carrusel = document.getElementById('carruselPosters'); 
 const btnPrev = document.getElementById('btnPrev');
 const btnNext = document.getElementById('btnNext');
 const posters = document.querySelectorAll('.poster-item');
@@ -61,7 +61,15 @@ posters.forEach((poster, index) => {
     panel.classList.remove('d-none');
   });
 });
+// 5. Cerrar el panel de detalle y frenar el video
+const btnCerrarDetalle = document.getElementById('btnCerrarDetalle');
 
+if (btnCerrarDetalle) {
+  btnCerrarDetalle.addEventListener('click', () => {
+    panel.classList.add('d-none');
+    document.getElementById('detalleVideo').src = "";
+  });
+}
  /*Boton ver mas*/
  
 // 1\. Botón Ver más / Ver menos (usando una variable de estado o comparando el texto) 
@@ -83,22 +91,34 @@ cuadrosInfluencia.forEach((c) =>{
  });
 
 // Capturamos las fichas de teatro 
-
 const fichasTeatro = document.querySelectorAll('.ficha'); 
-// Recorremos los elementos con forEach 
-fichasTeatro.forEach((ficha) =>{ 
+
+fichasTeatro.forEach((ficha) => { 
   const foto = ficha.querySelector('.ficha-foto'); 
   const descripcion = ficha.querySelector('.ficha-descripcion'); 
-  // Al pasar el mouse por encima: usa mouseover 
- ficha.addEventListener('mouseover', () =>{ 
-  foto.classList.add('oculto'); 
-  descripcion.classList.remove('oculto'); }); 
-  // Al sacar el mouse: usa mouseout 
- ficha.addEventListener('mouseout', () => { 
-  descripcion.classList.add('oculto'); 
-  foto.classList.remove('oculto'); }); 
-  // Al hacer clic (ideal para celulares): usa click
-   ficha.addEventListener('click', () => { 
-    foto.classList.toggle('oculto'); descripcion.classList.toggle('oculto'); 
-  });
- });
+
+  if (foto && descripcion) {
+    // COMPUTADORA (Pantallas de 768px o más)
+    ficha.addEventListener('mouseover', () => { 
+      if (window.innerWidth >= 768) {
+        foto.classList.add('oculto'); 
+        descripcion.classList.remove('oculto'); 
+      }
+    }); 
+
+    ficha.addEventListener('mouseout', () => { 
+      if (window.innerWidth >= 768) {
+        descripcion.classList.add('oculto'); 
+        foto.classList.remove('oculto'); 
+      }
+    }); 
+
+    // CELULAR (Pantallas de menos de 768px)
+    ficha.addEventListener('click', () => { 
+      if (window.innerWidth < 768) {
+        foto.classList.toggle('oculto'); 
+        descripcion.classList.toggle('oculto'); 
+      }
+    });
+  }
+});
